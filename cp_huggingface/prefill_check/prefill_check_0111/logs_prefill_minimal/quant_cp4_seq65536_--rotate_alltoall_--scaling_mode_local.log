@@ -1,0 +1,242 @@
+W0112 03:04:34.647000 402395 torch/distributed/run.py:766] 
+W0112 03:04:34.647000 402395 torch/distributed/run.py:766] *****************************************
+W0112 03:04:34.647000 402395 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0112 03:04:34.647000 402395 torch/distributed/run.py:766] *****************************************
+================================================================================
+QUANTIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 4
+Scaling Mode: LOCAL
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.85it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.77it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.87it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.44it/s]
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Patched alltoall rotater for quant ring (scaling_mode=local)
+✓ Quantization transform ready (scaling_mode=local, rotate=alltoall)
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=180.000000, scale=1.417323
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=1.417323
+[QUANT-VERIFY] layer=0, scale=1.417323, x_range=[-174.000, 180.000], q_range=[-123, 127], sample: x=1.633, q=1, expected_q≈1
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(117440512,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(117440512,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(117440512,)[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(117440512,)
+
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(117440512,)[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(117440512,)
+
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(117440512,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(117440512,)
+[QUANT-INFO] all-to-all: extracted output_split_sizes=[0, 1, 0, 0]
+[QUANT-HIT] Applying INT8 to KV cache communication (all_to_all_single): shape=(1,), dtype=torch.float32
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.417323, scale=0.011160
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.011160
+[QUANT-VERIFY] layer=0, scale=0.011160, x_range=[1.417, 1.417], q_range=[127, 127], sample: x=1.417, q=127, expected_q≈127
+[QUANT-SCALE] layer=0, scale=0.011160, shape=(1,), numel=1
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=0.011160
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=0.011098, q_range=[127, 127], deq_range=[1.409, 1.409], sample: q=127, deq=1.409, expected_deq≈1.409
+[DEQUANT-OP] Using split-based dequantization for all-to-all (split_sizes=[0, 1, 0, 0])
+[DEQUANT-VERIFY] layer=1, scale=1.409449, q_range=[-122, 127], deq_range=[-172.000, 179.000], sample: q=0, deq=0.000, expected_deq≈0.000
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.409449, scale=0.011098
+[QUANT-VERIFY] layer=1, scale=0.011098, x_range=[1.409, 1.409], q_range=[127, 127], sample: x=1.409, q=127, expected_q≈127
+[QUANT-SCALE] layer=1, scale=0.011098, shape=(1,), numel=1
+[DEQUANT-VERIFY] layer=2, scale=0.011098, q_range=[127, 127], deq_range=[1.409, 1.409], sample: q=127, deq=1.409, expected_deq≈1.409
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.409449, scale=0.011098
+[QUANT-VERIFY] layer=2, scale=0.011098, x_range=[1.409, 1.409], q_range=[127, 127], sample: x=1.409, q=127, expected_q≈127
+[QUANT-SCALE] layer=2, scale=0.011098, shape=(1,), numel=1
+[LOCAL_SCALE] kv_cache: Using rank-local max=85.000000, scale=0.669291
+[QUANT-VERIFY] layer=1, scale=0.669291, x_range=[-85.000, 76.500], q_range=[-127, 114], sample: x=-2.438, q=-4, expected_q≈-4
+[QUANT-SCALE] layer=3, scale=0.005270, shape=(1,), numel=1
+[QUANT-SCALE] layer=4, scale=0.005301, shape=(1,), numel=1
+[QUANT-SCALE] ⚠️  First 5 layers using different scales: [0.01116002257913351, 0.011098022572696209, 0.011098022572696209, 0.0052700103260576725, 0.005301010329276323]
+[LOCAL_SCALE] kv_cache: Using rank-local max=35.500000, scale=0.279528
+[QUANT-VERIFY] layer=2, scale=0.279528, x_range=[-35.500, 29.750], q_range=[-127, 106], sample: x=-1.156, q=-4, expected_q≈-4
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.002139, 0.011160], avg=0.006059, ratio=5.22x
+[LOCAL_SCALE] ⚠️  High scale variation detected (5.2x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.002139) may have higher quantization error
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.002139). These tensors have very small values and may lose precision.
+[QUANT-SCALE] layer=9, scale=0.004619, shape=(1,), numel=1
+[QUANT-SCALE] layer=19, scale=0.000969, shape=(1,), numel=1
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.111220, 1.417323], avg=0.373720, ratio=12.74x
+[LOCAL_SCALE] ⚠️  High scale variation detected (12.7x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.111220) may have higher quantization error
+[LOCAL_SCALE] ⚠️  6 scales < 0.2 detected (smallest: 0.111220). These tensors have very small values and may lose precision.
+[QUANT-SCALE] layer=29, scale=0.001008, shape=(1,), numel=1
+[QUANT-SCALE] layer=39, scale=0.002697, shape=(1,), numel=1
+[QUANT-SCALE] layer=49, scale=0.001287, shape=(1,), numel=1
+[QUANT-SCALE] layer=59, scale=0.002961, shape=(1,), numel=1
+[QUANT-SCALE] layer=69, scale=0.000942, shape=(1,), numel=1
+[QUANT-SCALE] layer=79, scale=0.001666, shape=(1,), numel=1
+Warmup 1/3 completed
+[QUANT-SCALE] layer=89, scale=0.005518, shape=(1,), numel=1
+[QUANT-SCALE] layer=99, scale=0.001085, shape=(1,), numel=1
+[QUANT-SCALE] layer=109, scale=0.001023, shape=(1,), numel=1
+[QUANT-SCALE] layer=119, scale=0.000969, shape=(1,), numel=1
+[QUANT-SCALE] layer=129, scale=0.001783, shape=(1,), numel=1
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 269, in <module>
+[rank3]:     main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 232, in main
+[rank3]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank3]:                                      ^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 82, in run_prefill
+[rank3]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank3]:     outputs: BaseModelOutputWithPast = self.model(
+[rank3]:                                        ^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank3]:     layer_outputs = decoder_layer(
+[rank3]:                     ^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank3]:     return super().__call__(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank3]:     hidden_states = self.mlp(hidden_states)
+[rank3]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank3]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank3]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 3 has a total capacity of 23.58 GiB of which 110.38 MiB is free. Process 3917652 has 23.47 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.15 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 269, in <module>
+[rank2]:     main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 232, in main
+[rank2]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank2]:                                      ^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 82, in run_prefill
+[rank2]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank2]:     outputs: BaseModelOutputWithPast = self.model(
+[rank2]:                                        ^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank2]:     layer_outputs = decoder_layer(
+[rank2]:                     ^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank2]:     return super().__call__(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank2]:     hidden_states = self.mlp(hidden_states)
+[rank2]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank2]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank2]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 2 has a total capacity of 23.58 GiB of which 110.38 MiB is free. Process 3917651 has 23.47 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.15 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+W0112 03:05:01.785000 402395 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 402487 closing signal SIGTERM
+W0112 03:05:01.785000 402395 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 402488 closing signal SIGTERM
+W0112 03:05:01.786000 402395 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 402489 closing signal SIGTERM
+E0112 03:05:06.221000 402395 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 3 (pid: 402490) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_quant.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-01-12_03:05:01
+  host      : bf31514e1131
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 402490)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-0787.qdstrm'
+[1/1] [0%                          ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [6%                          ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [5%                          ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [6%                          ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [8%                          ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [9%                          ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [10%                         ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [11%                         ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [12%                         ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [13%                         ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========53%              ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============54%             ] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/quant_cp4_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep

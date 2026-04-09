@@ -1,0 +1,536 @@
+W0325 18:25:12.870000 1569852 torch/distributed/run.py:766] 
+W0325 18:25:12.870000 1569852 torch/distributed/run.py:766] *****************************************
+W0325 18:25:12.870000 1569852 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0325 18:25:12.870000 1569852 torch/distributed/run.py:766] *****************************************
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+================================================================================
+QUANTIZATION PREFILL LATENCY TEST
+================================================================================
+Model: NousResearch/Yarn-Llama-2-7b-128k
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 4
+Scaling Mode: LOCAL
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 47.83it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.35it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 48.85it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.17it/s]
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Quantization transform ready (scaling_mode=local, rotate=allgather)
+[QUANT-HIT] Applying INT8 to KV cache communication (all_gather_tensor): shape=(134217728,), dtype=torch.bfloat16
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=7.500000, scale=0.059055
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.059055
+[QUANT-VERIFY] layer=0, scale=0.059055, x_range=[-7.500, 7.500], q_range=[-127, 127], sample: x=-1.047, q=-18, expected_q≈-18
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=0.059055
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=0.059055, q_range=[-127, 127], deq_range=[-7.500, 7.500], sample: q=-18, deq=-1.062, expected_deq≈-1.063
+[DEQUANT-VERIFY] layer=1, scale=0.059055, q_range=[-127, 127], deq_range=[-7.500, 7.500], sample: q=-13, deq=-0.770, expected_deq≈-0.768
+[DEQUANT-VERIFY] layer=2, scale=0.059055, q_range=[-127, 127], deq_range=[-7.500, 7.500], sample: q=-11, deq=-0.648, expected_deq≈-0.650
+[DEQUANT-OP] Using concatenation-based dequantization for all_gather_tensor (assumes chunk i = rank i's data)
+[LOCAL_SCALE] kv_cache: Using rank-local max=10.062500, scale=0.079232
+[QUANT-VERIFY] layer=1, scale=0.079232, x_range=[-10.062, 9.938], q_range=[-127, 125], sample: x=-1.062, q=-13, expected_q≈-13
+[LOCAL_SCALE] kv_cache: Using rank-local max=20.000000, scale=0.157480
+[QUANT-VERIFY] layer=2, scale=0.157480, x_range=[-19.500, 20.000], q_range=[-124, 127], sample: x=0.013, q=0, expected_q≈0
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.059055, 0.287402], avg=0.171900, ratio=4.87x
+[LOCAL_SCALE] ⚠️  8 scales < 0.2 detected (smallest: 0.059055). These tensors have very small values and may lose precision.
+[DEQUANT-WARN] Chunk-based dequantization failed: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 402.38 MiB is free. Process 56652 has 23.18 GiB memory in use. Of the allocated memory 21.57 GiB is allocated by PyTorch, and 1.23 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Using single scale fallback.
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 730, in _dequantize_with_per_rank_scales
+[rank2]:     result[offset:offset + c.shape[0]] = self._dequantize_int8(c, s_t, orig_dtype)
+[rank2]:                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 448, in _dequantize_int8
+[rank2]:     dequantized = q.to(dtype=out_dtype) * s
+[rank2]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 2 has a total capacity of 23.58 GiB of which 60.38 MiB is free. Process 56654 has 23.52 GiB memory in use. Of the allocated memory 22.57 GiB is allocated by PyTorch, and 582.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank2]: During handling of the above exception, another exception occurred:
+
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_quant_gqa.py", line 18, in <module>
+[rank2]:     quant.main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 267, in main
+[rank2]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank2]:                                      ^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 94, in run_prefill
+[rank2]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 553, in forward
+[rank2]:     outputs: BaseModelOutputWithPast = self.model(
+[rank2]:                                        ^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 441, in forward
+[rank2]:     layer_outputs = decoder_layer(
+[rank2]:                     ^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank2]:     return super().__call__(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 290, in forward
+[rank2]:     hidden_states, self_attn_weights = self.self_attn(
+[rank2]:                                        ^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 247, in forward
+[rank2]:     attn_output, attn_weights = attention_interface(
+[rank2]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 167, in patched_sdpa_attention_forward
+[rank2]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank2]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank2]:     output = target_fn(*args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank2]:     return disable_fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank2]:     return DTensor._op_dispatcher.dispatch(
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank2]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank2]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank2]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank2]:     return _templated_ring_attention(
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 217, in patched_ring_attention
+[rank2]:     next_kv = rotater.next_buffer()
+[rank2]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 314, in next_buffer
+[rank2]:     self._aggregated_buffer = _maybe_wait(self._aggregated_buffer)
+[rank2]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 81, in _maybe_wait
+[rank2]:     return tensor.wait()
+[rank2]:            ^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 761, in wait_with_dequant
+[rank2]:     return _dequantize_with_per_rank_scales(raw, scale, pg)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 748, in _dequantize_with_per_rank_scales
+[rank2]:     return self._dequantize_int8(gathered_int8, my_scale_tensor, orig_dtype)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 448, in _dequantize_int8
+[rank2]:     dequantized = q.to(dtype=out_dtype) * s
+[rank2]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 2 has a total capacity of 23.58 GiB of which 60.38 MiB is free. Process 56654 has 23.52 GiB memory in use. Of the allocated memory 22.57 GiB is allocated by PyTorch, and 582.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 730, in _dequantize_with_per_rank_scales
+[rank1]:     result[offset:offset + c.shape[0]] = self._dequantize_int8(c, s_t, orig_dtype)
+[rank1]:                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 448, in _dequantize_int8
+[rank1]:     dequantized = q.to(dtype=out_dtype) * s
+[rank1]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 60.38 MiB is free. Process 56653 has 23.52 GiB memory in use. Of the allocated memory 22.57 GiB is allocated by PyTorch, and 582.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank1]: During handling of the above exception, another exception occurred:
+
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_quant_gqa.py", line 18, in <module>
+[rank1]:     quant.main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 267, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 94, in run_prefill
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 553, in forward
+[rank1]:     outputs: BaseModelOutputWithPast = self.model(
+[rank1]:                                        ^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 441, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank1]:     return super().__call__(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 290, in forward
+[rank1]:     hidden_states, self_attn_weights = self.self_attn(
+[rank1]:                                        ^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 247, in forward
+[rank1]:     attn_output, attn_weights = attention_interface(
+[rank1]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 167, in patched_sdpa_attention_forward
+[rank1]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank1]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank1]:     output = target_fn(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank1]:     return disable_fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank1]:     return DTensor._op_dispatcher.dispatch(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank1]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank1]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank1]:     return _templated_ring_attention(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 217, in patched_ring_attention
+[rank1]:     next_kv = rotater.next_buffer()
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 314, in next_buffer
+[rank1]:     self._aggregated_buffer = _maybe_wait(self._aggregated_buffer)
+[rank1]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 81, in _maybe_wait
+[rank1]:     return tensor.wait()
+[rank1]:            ^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 761, in wait_with_dequant
+[rank1]:     return _dequantize_with_per_rank_scales(raw, scale, pg)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 748, in _dequantize_with_per_rank_scales
+[rank1]:     return self._dequantize_int8(gathered_int8, my_scale_tensor, orig_dtype)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 448, in _dequantize_int8
+[rank1]:     dequantized = q.to(dtype=out_dtype) * s
+[rank1]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 60.38 MiB is free. Process 56653 has 23.52 GiB memory in use. Of the allocated memory 22.57 GiB is allocated by PyTorch, and 582.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 730, in _dequantize_with_per_rank_scales
+[rank3]:     result[offset:offset + c.shape[0]] = self._dequantize_int8(c, s_t, orig_dtype)
+[rank3]:                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 448, in _dequantize_int8
+[rank3]:     dequantized = q.to(dtype=out_dtype) * s
+[rank3]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 3 has a total capacity of 23.58 GiB of which 60.38 MiB is free. Process 56655 has 23.52 GiB memory in use. Of the allocated memory 22.57 GiB is allocated by PyTorch, and 582.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank3]: During handling of the above exception, another exception occurred:
+
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_quant_gqa.py", line 18, in <module>
+[rank3]:     quant.main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 267, in main
+[rank3]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank3]:                                      ^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 94, in run_prefill
+[rank3]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 553, in forward
+[rank3]:     outputs: BaseModelOutputWithPast = self.model(
+[rank3]:                                        ^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 441, in forward
+[rank3]:     layer_outputs = decoder_layer(
+[rank3]:                     ^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank3]:     return super().__call__(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 290, in forward
+[rank3]:     hidden_states, self_attn_weights = self.self_attn(
+[rank3]:                                        ^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 247, in forward
+[rank3]:     attn_output, attn_weights = attention_interface(
+[rank3]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 167, in patched_sdpa_attention_forward
+[rank3]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank3]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank3]:     output = target_fn(*args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank3]:     return disable_fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank3]:     return DTensor._op_dispatcher.dispatch(
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank3]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank3]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank3]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank3]:     return _templated_ring_attention(
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 217, in patched_ring_attention
+[rank3]:     next_kv = rotater.next_buffer()
+[rank3]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 314, in next_buffer
+[rank3]:     self._aggregated_buffer = _maybe_wait(self._aggregated_buffer)
+[rank3]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 81, in _maybe_wait
+[rank3]:     return tensor.wait()
+[rank3]:            ^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 761, in wait_with_dequant
+[rank3]:     return _dequantize_with_per_rank_scales(raw, scale, pg)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 748, in _dequantize_with_per_rank_scales
+[rank3]:     return self._dequantize_int8(gathered_int8, my_scale_tensor, orig_dtype)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 448, in _dequantize_int8
+[rank3]:     dequantized = q.to(dtype=out_dtype) * s
+[rank3]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 3 has a total capacity of 23.58 GiB of which 60.38 MiB is free. Process 56655 has 23.52 GiB memory in use. Of the allocated memory 22.57 GiB is allocated by PyTorch, and 582.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 725, in _dequantize_with_per_rank_scales
+[rank0]:     result = torch.empty_like(gathered_int8, dtype=orig_dtype)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 402.38 MiB is free. Process 56652 has 23.18 GiB memory in use. Of the allocated memory 21.57 GiB is allocated by PyTorch, and 1.23 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_quant_gqa.py", line 18, in <module>
+[rank0]:     quant.main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 267, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 94, in run_prefill
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 553, in forward
+[rank0]:     outputs: BaseModelOutputWithPast = self.model(
+[rank0]:                                        ^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 441, in forward
+[rank0]:     layer_outputs = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 290, in forward
+[rank0]:     hidden_states, self_attn_weights = self.self_attn(
+[rank0]:                                        ^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 247, in forward
+[rank0]:     attn_output, attn_weights = attention_interface(
+[rank0]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 167, in patched_sdpa_attention_forward
+[rank0]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank0]:     output = target_fn(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank0]:     return DTensor._op_dispatcher.dispatch(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank0]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank0]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank0]:     return _templated_ring_attention(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 217, in patched_ring_attention
+[rank0]:     next_kv = rotater.next_buffer()
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 314, in next_buffer
+[rank0]:     self._aggregated_buffer = _maybe_wait(self._aggregated_buffer)
+[rank0]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 81, in _maybe_wait
+[rank0]:     return tensor.wait()
+[rank0]:            ^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 761, in wait_with_dequant
+[rank0]:     return _dequantize_with_per_rank_scales(raw, scale, pg)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 748, in _dequantize_with_per_rank_scales
+[rank0]:     return self._dequantize_int8(gathered_int8, my_scale_tensor, orig_dtype)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 448, in _dequantize_int8
+[rank0]:     dequantized = q.to(dtype=out_dtype) * s
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 402.38 MiB is free. Process 56652 has 23.18 GiB memory in use. Of the allocated memory 21.57 GiB is allocated by PyTorch, and 1.23 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W325 18:25:31.765994594 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+E0325 18:25:33.336000 1569852 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 1569944) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_quant_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-03-25_18:25:33
+  host      : 4b5a0bfcbbb2
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1569945)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-03-25_18:25:33
+  host      : 4b5a0bfcbbb2
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1569946)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-03-25_18:25:33
+  host      : 4b5a0bfcbbb2
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1569947)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-03-25_18:25:33
+  host      : 4b5a0bfcbbb2
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1569944)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-a1cc.qdstrm'
+[1/1] [0%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [5%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [6%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [7%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [8%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [9%                          ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [10%                         ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [11%                         ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [13%                         ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [14%                         ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=======39%                  ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/quant_cp4_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep

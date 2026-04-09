@@ -1,0 +1,40 @@
+W0402 09:44:09.069000 1793648 torch/distributed/run.py:766] 
+W0402 09:44:09.069000 1793648 torch/distributed/run.py:766] *****************************************
+W0402 09:44:09.069000 1793648 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0402 09:44:09.069000 1793648 torch/distributed/run.py:766] *****************************************
+================================================================================
+CURPRESS CP PREFILL LATENCY TEST
+================================================================================
+Model             : Qwen/Qwen2.5-7B-Instruct
+Seq length        : 4096
+Batch size        : 1
+CP size           : 2
+Scorer            : cur
+Compression ratio : 0.500  (keep 50%)
+  leverage_type   : value
+  num_sinks       : 4
+  local_approx    : True (window=16)
+  random_leverage : False
+Load balance      : ON
+Rotate method     : alltoall
+Warmup            : 3
+Prefill only      : ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 85.20it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.51it/s]
+[KV-PRESS] CURPress enabled: compression_ratio=0.5000, leverage_type=value, num_sinks=4, use_local_approx=True(w=16), preserve_lb_chunks=True
+✓ CURPress CP ring eviction ready
+Warmup 1/3 completed
+Warmup 2/3 completed
+Warmup 3/3 completed
+Starting timed prefill: seq_len=4096, batch=1
+Prefill completed in 421.37 ms
+Prefill-only mode: skipped CP->TP rotation and decode
+[KV-PRESS] CURPress disabled
+Results saved to /data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_compress/results/cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.json
+Collecting data...
+Generating '/tmp/nsys-report-b9e4.qdstrm'
+[1/1] [0%                          ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [0%                          ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [0%                          ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [6%                          ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [8%                          ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [10%                         ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [12%                         ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [14%                         ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=16%                        ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==19%                       ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==21%                       ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===23%                      ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [====25%                     ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [====27%                     ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=====29%                    ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=====32%                    ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [======35%                   ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=======37%                  ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [========40%                 ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=========43%                ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=========45%                ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==========47%               ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===========50%              ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===========53%              ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [============55%             ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [============56%             ] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [========================100%] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [========================100%] cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_compress/nsys_profiles/cur-value_cp2_seq4096_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep

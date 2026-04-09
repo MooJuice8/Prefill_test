@@ -1,0 +1,174 @@
+W0326 03:28:07.777000 1683743 torch/distributed/run.py:766] 
+W0326 03:28:07.777000 1683743 torch/distributed/run.py:766] *****************************************
+W0326 03:28:07.777000 1683743 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0326 03:28:07.777000 1683743 torch/distributed/run.py:766] *****************************************
+================================================================================
+BASELINE PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 4
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 53.88it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 94.49it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 96.22it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 85.52it/s]
+Warmup 1/3 completed
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_baseline_gqa.py", line 18, in <module>
+[rank0]:     baseline.main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 225, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 77, in run_prefill
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank0]:     outputs: BaseModelOutputWithPast = self.model(
+[rank0]:                                        ^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank0]:     layer_outputs = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank0]:     hidden_states = self.mlp(hidden_states)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank0]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank0]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 528.38 MiB is free. Process 175270 has 23.06 GiB memory in use. Of the allocated memory 21.82 GiB is allocated by PyTorch, and 856.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_baseline_gqa.py", line 18, in <module>
+[rank1]:     baseline.main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 225, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 77, in run_prefill
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank1]:     outputs: BaseModelOutputWithPast = self.model(
+[rank1]:                                        ^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank1]:     return super().__call__(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank1]:     hidden_states = self.mlp(hidden_states)
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank1]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank1]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 528.38 MiB is free. Process 175271 has 23.06 GiB memory in use. Of the allocated memory 21.82 GiB is allocated by PyTorch, and 856.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W326 03:28:31.632442000 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0326 03:28:32.856000 1683743 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1683835 closing signal SIGTERM
+W0326 03:28:32.857000 1683743 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1683837 closing signal SIGTERM
+W0326 03:28:32.859000 1683743 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1683838 closing signal SIGTERM
+E0326 03:28:33.241000 1683743 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 1683836) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_baseline_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-03-26_03:28:32
+  host      : 4b5a0bfcbbb2
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1683836)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-771e.qdstrm'
+[1/1] [0%                          ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [0%                          ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [0%                          ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [5%                          ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [6%                          ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [7%                          ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [9%                          ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [10%                         ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [11%                         ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [13%                         ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [14%                         ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=16%                        ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=17%                        ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [==18%                       ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [==20%                       ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [==21%                       ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [===22%                      ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [===24%                      ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [====25%                     ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [====26%                     ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [====28%                     ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=====29%                    ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=====30%                    ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=====32%                    ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [======33%                   ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [======35%                   ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=======36%                  ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=======37%                  ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=======38%                  ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=======39%                  ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [========41%                 ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [========42%                 ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=========43%                ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=========44%                ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [=========46%                ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [==========48%               ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [===========51%              ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [===========53%              ] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [========================100%] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep[1/1] [========================100%] baseline_cp4_seq65536_--rotate_alltoall.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/baseline_cp4_seq65536_--rotate_alltoall.nsys-rep

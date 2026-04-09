@@ -1,0 +1,73 @@
+W0325 16:43:55.032000 1519373 torch/distributed/run.py:766] 
+W0325 16:43:55.032000 1519373 torch/distributed/run.py:766] *****************************************
+W0325 16:43:55.032000 1519373 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0325 16:43:55.032000 1519373 torch/distributed/run.py:766] *****************************************
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: NousResearch/Yarn-Llama-2-7b-128k
+Sequence Length: 4096
+Batch Size: 1
+CP Size: 2
+Hybrid Method: ALL-THREE
+Keep Ratio: 0.7
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 42.15it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.49it/s]
+Setting up all-three hybrid transform...
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[CP-TP-DETECT] Using conservative estimate: CP=1, TP=2
+[CP-TP-DETECT] Using conservative estimate: CP=1, TP=2
+✓ Quantized recomputation ready (quant-recomp mode)
+✓ All three optimizations ready (evict + quant + recomp mode)
+✓ all-three transform ready
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=4.937500, scale=0.038878
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.038878
+[QUANT-VERIFY] layer=0, scale=0.038878, x_range=[-3.062, 4.938], q_range=[-79, 127], sample: x=0.000, q=0, expected_q≈0
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.038878
+[DEQUANT-VERIFY] layer=0, scale=0.038878, q_range=[-79, 127], deq_range=[-3.062, 4.938], sample: q=0, deq=0.000, expected_deq≈0.000
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Using rank-local max=9.375000, scale=0.073819
+[QUANT-VERIFY] layer=1, scale=0.073819, x_range=[-4.469, 9.375], q_range=[-61, 127], sample: x=0.000, q=0, expected_q≈0
+[DEQUANT-VERIFY] layer=1, scale=0.073819, q_range=[-60, 127], deq_range=[-4.438, 9.375], sample: q=0, deq=0.000, expected_deq≈0.000
+[LOCAL_SCALE] kv_cache: Using rank-local max=5.781250, scale=0.045522
+[QUANT-VERIFY] layer=2, scale=0.045522, x_range=[-5.781, 5.500], q_range=[-127, 121], sample: x=0.006, q=0, expected_q≈0
+[DEQUANT-VERIFY] layer=2, scale=0.041585, q_range=[-93, 127], deq_range=[-3.859, 5.281], sample: q=0, deq=0.000, expected_deq≈0.000
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.038878, 0.073819], avg=0.056250, ratio=1.90x
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.038878). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 2/3 completed
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 3/3 completed
+Input truncated: 4096 -> 2867 tokens (A=128, W=2739)
+Starting timed prefill: seq_len=2868, batch=1
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Prefill completed in 554.84 ms
+Prefill-only mode: skipped CP->TP KV rotation and decode
+Input reduction: 30.0%
+All metrics (comm load, overlap) will be extracted from NSys profiling
+[QUANT-RECOMP] Cleaning up...
+[CLEANUP] Cleaned up all-three transform
+Results saved to results_prefill_minimal_gqa/hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-b029.qdstrm'
+[1/1] [0%                          ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [5%                          ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [8%                          ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [10%                         ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [13%                         ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [============54%             ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=============58%            ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=============59%            ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=============60%            ] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/hybrid-all-three_cp2_seq4096_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep

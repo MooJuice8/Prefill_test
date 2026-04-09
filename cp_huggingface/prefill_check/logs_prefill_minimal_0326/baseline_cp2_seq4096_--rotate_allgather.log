@@ -1,0 +1,254 @@
+W0326 13:25:07.102000 1746610 torch/distributed/run.py:766] 
+W0326 13:25:07.102000 1746610 torch/distributed/run.py:766] *****************************************
+W0326 13:25:07.102000 1746610 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0326 13:25:07.102000 1746610 torch/distributed/run.py:766] *****************************************
+================================================================================
+BASELINE PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 4096
+Batch Size: 1
+CP Size: 2
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+Prefill Only: OFF
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 95.71it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 85.25it/s]
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+Warmup 1/3 completed
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+Warmup 2/3 completed
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+Warmup 3/3 completed
+Starting timed prefill: seq_len=4096, batch=1
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+[BASELINE-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 2048, 128) k=(1, 28, 2048, 128) v=(1, 28, 2048, 128) q_heads=28 kv_heads=28
+Prefill completed in 636.37 ms
+First token (decode) in 75.26 ms
+TTFT (prefill+first token) 859.26 ms
+Results saved to results_prefill_minimal_0326/baseline_cp2_seq4096_--rotate_allgather.json
+Collecting data...
+Generating '/tmp/nsys-report-2b07.qdstrm'
+[1/1] [0%                          ] baseline_cp2_seq4096_--rotate_allgather.nsys-rep

@@ -1,0 +1,250 @@
+W1113 12:46:41.540000 1080002 torch/distributed/run.py:766] 
+W1113 12:46:41.540000 1080002 torch/distributed/run.py:766] *****************************************
+W1113 12:46:41.540000 1080002 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1113 12:46:41.540000 1080002 torch/distributed/run.py:766] *****************************************
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 131072
+Batch Size: 1
+CP Size: 2
+Hybrid Method: EVICT-RECOMP
+Keep Ratio: 0.8
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.64it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.59it/s]
+Setting up evict-recomp hybrid transform...
+[CP-TP-DETECT] Using conservative estimate: CP=1, TP=2
+[CP-TP-DETECT] Using conservative estimate: CP=1, TP=2
+✓ Standalone recomputation ready
+✓ evict-recomp transform ready
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=0: local position_ids shape=torch.Size([1, 52430]), size=52430, sample=[0, 0, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=0: hidden_states shape=torch.Size([1, 52430, 3584]), seq_len=52430
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=1: local position_ids shape=torch.Size([1, 52430]), size=52430, sample=[52429, 52430, 52431, 52432, 52433, 52434, 52435, 52436, 52437, 52438]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=1: hidden_states shape=torch.Size([1, 52430, 3584]), seq_len=52430
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids sizes=[52430, 52430]
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids shapes=[[1, 52430], [1, 52430]]
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids total_size=104860
+[DEBUG-RECOMP-EXCHANGE] Layer 0: hidden_states shape=torch.Size([1, 52430, 3584]), seq_len=52430
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1, self._idx=1: hidden_states chunk sizes=[187909120, 187909120]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 52430, 3584]), seq_len=52430
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: position_ids sizes=[52430, 52430]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: position_ids shapes=[[1, 52430], [1, 52430]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: offsets=[0, 52430, 104860]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: extracting chunk [52430:104860]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: our_position_ids_shape=(1, 52430), seq_len=52430
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0, self._idx=1: hidden_states chunk sizes=[187909120, 187909120]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 52430, 3584]), seq_len=52430
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids sizes=[52430, 52430]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids shapes=[[1, 52430], [1, 52430]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: offsets=[0, 52430, 104860]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: extracting chunk [0:52430]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: our_position_ids_shape=(1, 52430), seq_len=52430
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: final stored_position_ids shape=torch.Size([1, 52430]), sample=[0, 0, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: hidden_states seq_len=52430, position_ids seq_len=52430
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: final stored_position_ids shape=torch.Size([1, 52430]), sample=[52429, 52430, 52431, 52432, 52433, 52434, 52435, 52436, 52437, 52438]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: hidden_states seq_len=52430, position_ids seq_len=52430
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank1]:     main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank1]:     elapsed_ms = run_prefill_hybrid(
+[rank1]:                  ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank1]:     outputs: BaseModelOutputWithPast = self.model(
+[rank1]:                                        ^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank1]:     return super().__call__(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 236, in forward
+[rank1]:     hidden_states, self_attn_weights = self.self_attn(
+[rank1]:                                        ^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1857, in _call_impl
+[rank1]:     return inner()
+[rank1]:            ^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1805, in inner
+[rank1]:     result = forward_call(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 170, in forward
+[rank1]:     attn_output, attn_weights = attention_interface(
+[rank1]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/sdpa_attention.py", line 66, in sdpa_attention_forward
+[rank1]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank1]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank1]:     output = target_fn(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank1]:     return disable_fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank1]:     return DTensor._op_dispatcher.dispatch(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank1]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank1]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank1]:     return _templated_ring_attention(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/recomputation.py", line 955, in patched_ring_attention_recomp
+[rank1]:     result = _ORIGINAL_FUNCTIONS['_templated_ring_attention'](
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 513, in _templated_ring_attention
+[rank1]:     sdpa_merger.step(out, logsumexp, partial)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 177, in step
+[rank1]:     self._merge_one(out, lse, partial)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 146, in _merge_one
+[rank1]:     out = out - F.sigmoid(block_lse - lse) * (out - block_out)
+[rank1]:                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 718.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 24.38 MiB is free. Process 1773606 has 23.55 GiB memory in use. Of the allocated memory 21.48 GiB is allocated by PyTorch, and 1.63 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank0]:     elapsed_ms = run_prefill_hybrid(
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank0]:     outputs: BaseModelOutputWithPast = self.model(
+[rank0]:                                        ^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank0]:     layer_outputs = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank0]:     hidden_states = self.mlp(hidden_states)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank0]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank0]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.85 GiB. GPU 0 has a total capacity of 23.58 GiB of which 742.38 MiB is free. Process 1773605 has 22.85 GiB memory in use. Of the allocated memory 20.27 GiB is allocated by PyTorch, and 2.15 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W1113 12:46:55.415593238 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank0]:[W1113 12:46:56.855149450 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 1 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank1]:[W1113 12:46:56.247140139 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 1 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+W1113 12:46:56.661000 1080002 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1080095 closing signal SIGTERM
+E1113 12:46:56.976000 1080002 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 1080094) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_hybrid.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-11-13_12:46:56
+  host      : bf31514e1131
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1080094)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-2aa4.qdstrm'
+[1/2] [0%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [0%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [0%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [6%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [7%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [9%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [11%                         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [12%                         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [14%                         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=15%                        ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=17%                        ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==18%                       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==20%                       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===22%                      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===23%                      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [====25%                     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [====27%                     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [====28%                     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=====30%                    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=====31%                    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [======33%                   ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [======34%                   ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=======36%                  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=======38%                  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=======39%                  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========41%                 ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========42%                 ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=========44%                ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=========45%                ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==========47%               ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==========49%               ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===========50%              ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========================100%] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========================100%] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep
+[2/2] [0%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [1%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [2%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [3%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [4%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [5%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [6%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [7%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [8%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [9%                          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [10%                         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [11%                         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [12%                         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [13%                         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [14%                         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=15%                        ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=16%                        ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=17%                        ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==18%                       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==19%                       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==20%                       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==21%                       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===22%                      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===23%                      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===24%                      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====25%                     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====26%                     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====27%                     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====28%                     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====29%                    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====30%                    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====31%                    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====32%                    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======33%                   ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======34%                   ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======35%                   ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======36%                  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======37%                  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======38%                  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======39%                  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========40%                 ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========41%                 ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========42%                 ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=========43%                ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=========44%                ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=========45%                ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=========46%                ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==========47%               ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==========48%               ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==========49%               ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===========50%              ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===========51%              ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===========52%              ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===========53%              ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [============54%             ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [============55%             ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [============56%             ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [============57%             ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=============58%            ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=============59%            ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=============60%            ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==============61%           ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==============62%           ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==============63%           ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==============64%           ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===============65%          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===============66%          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===============67%          ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [================68%         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [================69%         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [================70%         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [================71%         ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=================72%        ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=================73%        ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=================74%        ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==================75%       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==================76%       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==================77%       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==================78%       ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===================79%      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===================80%      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===================81%      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===================82%      ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====================83%     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====================84%     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====================85%     ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====================86%    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====================87%    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====================88%    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====================89%    ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======================90%   ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======================91%   ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======================92%   ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======================93%  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======================94%  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======================95%  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======================96%  ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================97% ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================98% ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================99% ] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================100%] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================100%] hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_comprehensive/hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_comprehensive/hybrid_cp2_seq131072_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite

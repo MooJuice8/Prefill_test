@@ -1,0 +1,186 @@
+W0112 02:43:58.101000 394460 torch/distributed/run.py:766] 
+W0112 02:43:58.101000 394460 torch/distributed/run.py:766] *****************************************
+W0112 02:43:58.101000 394460 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0112 02:43:58.101000 394460 torch/distributed/run.py:766] *****************************************
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 32768
+Batch Size: 1
+CP Size: 4
+Hybrid Method: QUANT-RECOMP
+Keep Ratio: 0.8
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.38it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.39it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.77it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.40it/s]
+Setting up quant-recomp hybrid transform...
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[CP-TP-DETECT] Inferred CP=2, TP=2 from world_size=4
+[CP-TP-DETECT] Inferred CP=2, TP=2 from world_size=4
+✓ Quantized recomputation ready (quant-recomp mode)
+✓ quant-recomp transform ready
+[QUANT-DEBUG] op=all_gather_tensor applied=False dtype=torch.int8 shape=(29360128,)
+[QUANT-DEBUG] op=all_gather_tensor applied=False dtype=torch.int8 shape=(29360128,)
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=21.875000, scale=0.172244
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.172244
+[QUANT-VERIFY] layer=0, scale=0.172244, x_range=[-5.000, 21.875], q_range=[-29, 127], sample: x=0.104, q=1, expected_q≈1
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[QUANT-DEBUG] op=all_gather_tensor applied=False dtype=torch.int8 shape=(29360128,)
+[QUANT-DEBUG] op=all_gather_tensor applied=False dtype=torch.int8 shape=(29360128,)
+[DEQUANT-VERIFY] layer=0, scale=0.172244, q_range=[-29, 127], deq_range=[-5.000, 21.875], sample: q=1, deq=0.172, expected_deq≈0.172
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Using rank-local max=21.875000, scale=0.172244
+[QUANT-VERIFY] layer=1, scale=0.172244, x_range=[-5.000, 21.875], q_range=[-29, 127], sample: x=0.104, q=1, expected_q≈1
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[DEQUANT-VERIFY] layer=1, scale=0.172244, q_range=[-29, 127], deq_range=[-5.000, 21.875], sample: q=1, deq=0.172, expected_deq≈0.172
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Using rank-local max=21.875000, scale=0.172244
+[QUANT-VERIFY] layer=2, scale=0.172244, x_range=[-5.000, 21.875], q_range=[-29, 127], sample: x=0.104, q=1, expected_q≈1
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[DEQUANT-VERIFY] layer=2, scale=0.172244, q_range=[-29, 127], deq_range=[-5.000, 21.875], sample: q=1, deq=0.172, expected_deq≈0.172
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.053642, 0.225394], avg=0.144734, ratio=4.20x
+[LOCAL_SCALE] ⚠️  7 scales < 0.2 detected (smallest: 0.053642). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 2/3 completed
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 3/3 completed
+Starting timed prefill: seq_len=32768, batch=1
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 455, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 405, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank0]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 229, in run_prefill_hybrid
+[rank0]:     rotated_past = rotate_kv_cache_from_cp_to_tp(
+[rank0]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/ttft_utils.py", line 77, in rotate_kv_cache_from_cp_to_tp
+[rank0]:     v_cat = torch.cat(v_g, dim=concat_dim)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 10.38 MiB is free. Process 3892111 has 23.56 GiB memory in use. Of the allocated memory 22.96 GiB is allocated by PyTorch, and 230.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 455, in <module>
+[rank2]:     main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 405, in main
+[rank2]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank2]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 229, in run_prefill_hybrid
+[rank2]:     rotated_past = rotate_kv_cache_from_cp_to_tp(
+[rank2]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/ttft_utils.py", line 74, in rotate_kv_cache_from_cp_to_tp
+[rank2]:     dist.all_gather(k_g, k, group=cp_pg)
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 3763, in all_gather
+[rank2]:     work = group.allgather([tensor_list], [tensor])
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 2 has a total capacity of 23.58 GiB of which 2.38 MiB is free. Process 3892113 has 23.57 GiB memory in use. Of the allocated memory 22.99 GiB is allocated by PyTorch, and 206.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 455, in <module>
+[rank1]:     main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 405, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank1]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 229, in run_prefill_hybrid
+[rank1]:     rotated_past = rotate_kv_cache_from_cp_to_tp(
+[rank1]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/ttft_utils.py", line 74, in rotate_kv_cache_from_cp_to_tp
+[rank1]:     dist.all_gather(k_g, k, group=cp_pg)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 3763, in all_gather
+[rank1]:     work = group.allgather([tensor_list], [tensor])
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 2.38 MiB is free. Process 3892112 has 23.57 GiB memory in use. Of the allocated memory 22.99 GiB is allocated by PyTorch, and 206.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 455, in <module>
+[rank3]:     main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 405, in main
+[rank3]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank3]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 229, in run_prefill_hybrid
+[rank3]:     rotated_past = rotate_kv_cache_from_cp_to_tp(
+[rank3]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/ttft_utils.py", line 74, in rotate_kv_cache_from_cp_to_tp
+[rank3]:     dist.all_gather(k_g, k, group=cp_pg)
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank3]:     return func(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 3763, in all_gather
+[rank3]:     work = group.allgather([tensor_list], [tensor])
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 3 has a total capacity of 23.58 GiB of which 2.38 MiB is free. Process 3892114 has 23.57 GiB memory in use. Of the allocated memory 22.99 GiB is allocated by PyTorch, and 206.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W112 02:44:30.516286197 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0112 02:44:32.340000 394460 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 394552 closing signal SIGTERM
+W0112 02:44:32.341000 394460 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 394554 closing signal SIGTERM
+W0112 02:44:32.341000 394460 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 394555 closing signal SIGTERM
+E0112 02:44:32.405000 394460 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 394553) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_hybrid.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-01-12_02:44:32
+  host      : bf31514e1131
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 394553)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-eca2.qdstrm'
+[1/1] [0%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [6%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [5%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [6%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [7%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [8%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [9%                          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [10%                         ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [11%                         ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [12%                         ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [13%                         ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [14%                         ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======39%                  ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===========53%              ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [============54%             ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [============55%             ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [============56%             ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [============57%             ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=============58%            ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=============59%            ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=============60%            ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==============61%           ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==============62%           ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==============63%           ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==============64%           ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===============67%          ] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/hybrid-quant-recomp_cp4_seq32768_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep

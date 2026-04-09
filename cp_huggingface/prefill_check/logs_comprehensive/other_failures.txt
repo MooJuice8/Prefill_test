@@ -1,0 +1,4 @@
+baseline_cp1_seq1024_--rotate_allgather (exit 141)
+baseline_cp2_seq4096_--rotate_alltoall (exit 141)
+baseline_cp2_seq4096_--rotate_alltoall_--load_balance (exit 141)
+evict_cp2_seq8192_--keep_ratio_0.8_--rotate_alltoall_--load_balance (exit 141)

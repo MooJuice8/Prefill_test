@@ -1,0 +1,41 @@
+W0113 03:49:11.212000 530642 torch/distributed/run.py:766] 
+W0113 03:49:11.212000 530642 torch/distributed/run.py:766] *****************************************
+W0113 03:49:11.212000 530642 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0113 03:49:11.212000 530642 torch/distributed/run.py:766] *****************************************
+================================================================================
+EVICTION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 8192
+Batch Size: 1
+CP Size: 2
+Keep Ratio: 0.9
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 84.79it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 78.76it/s]
+[EVICTION] Configuration updated for input-level truncation: anchors=128 (fixed), min_keep=64, window computed dynamically from keep_ratio
+✓ Eviction config ready (input-level truncation)
+[QUANT-DEBUG] op=all_gather_tensor applied=False dtype=torch.bfloat16 shape=(26435584,)
+[QUANT-DEBUG] op=all_gather_tensor applied=False dtype=torch.bfloat16 shape=(26435584,)
+Warmup 1/3 completed
+Warmup 2/3 completed
+Warmup 3/3 completed
+Input truncated: 8192 -> 7373 tokens (A=128, W=7245)
+Starting timed prefill: seq_len=7376, batch=1
+Prefill completed in 913.52 ms
+First token (decode) in 55.51 ms
+TTFT (prefill+first token) 1119.64 ms
+Input reduction: 10.0%
+All metrics (comm load, overlap) will be extracted from NSys profiling
+Results saved to results_prefill_minimal/evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-fb98.qdstrm'
+[1/1] [0%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [0%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [5%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [0%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [5%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [6%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [7%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [8%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [9%                          ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [10%                         ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [11%                         ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [12%                         ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [13%                         ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [14%                         ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=15%                        ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=16%                        ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [==18%                       ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [==19%                       ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [==20%                       ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [==21%                       ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [===22%                      ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [===23%                      ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [===24%                      ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [====25%                     ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [====26%                     ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [====27%                     ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [====28%                     ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=====29%                    ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=====30%                    ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=====31%                    ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=====32%                    ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [======33%                   ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [======34%                   ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [======35%                   ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=======36%                  ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=======37%                  ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=======38%                  ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=======39%                  ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [========40%                 ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [========41%                 ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [========42%                 ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=========43%                ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=========44%                ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=========45%                ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [=========46%                ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [==========47%               ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [==========48%               ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [==========49%               ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [===========51%              ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [===========52%              ] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [========================100%] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep[1/1] [========================100%] evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/evict_cp2_seq8192_--rotate_allgather_--keep_ratio_0.9.nsys-rep

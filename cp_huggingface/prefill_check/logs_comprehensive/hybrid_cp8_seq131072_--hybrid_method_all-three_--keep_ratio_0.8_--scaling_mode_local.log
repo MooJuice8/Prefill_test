@@ -1,0 +1,392 @@
+W1113 16:34:50.402000 1152481 torch/distributed/run.py:766] 
+W1113 16:34:50.402000 1152481 torch/distributed/run.py:766] *****************************************
+W1113 16:34:50.402000 1152481 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1113 16:34:50.402000 1152481 torch/distributed/run.py:766] *****************************************
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 84.38it/s]
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 131072
+Batch Size: 1
+CP Size: 8
+Hybrid Method: ALL-THREE
+Keep Ratio: 0.8
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.86it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.15it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.72it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 88.40it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.15it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.47it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.77it/s]
+Setting up all-three hybrid transform...
+✓ Quantized recomputation ready (quant-recomp mode)
+✓ All three optimizations ready (evict + quant + recomp mode)
+✓ all-three transform ready
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=21.875000, scale=0.172244
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.172244
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[QUANT-RECOMP] Layer 0: Dequantized hidden_states
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7, self._idx=1: hidden_states chunk sizes=[46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 13108, 3584]), seq_len=13108
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids sizes=[13108, 13108, 13108, 13108, 13108, 13108, 13108, 13108]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids shapes=[[1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108]]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: extracting chunk [91756:104864]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: final stored_position_ids shape=torch.Size([1, 13108]), sample=[72092, 72093, 72094, 72095, 72096, 72097, 72098, 72099, 72100, 72101]
+[QUANT-RECOMP] Layer 0: Dequantized hidden_states
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5, self._idx=3: hidden_states chunk sizes=[46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 13108, 3584]), seq_len=13108
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids sizes=[13108, 13108, 13108, 13108, 13108, 13108, 13108, 13108]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids shapes=[[1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108]]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: extracting chunk [65540:78648]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: final stored_position_ids shape=torch.Size([1, 13108]), sample=[58984, 58985, 58986, 58987, 58988, 58989, 58990, 58991, 58992, 58993]
+[QUANT-RECOMP] Layer 0: Dequantized hidden_states
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3, self._idx=5: hidden_states chunk sizes=[46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 13108, 3584]), seq_len=13108
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids sizes=[13108, 13108, 13108, 13108, 13108, 13108, 13108, 13108]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids shapes=[[1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108]]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: extracting chunk [39324:52432]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: final stored_position_ids shape=torch.Size([1, 13108]), sample=[45876, 45877, 45878, 45879, 45880, 45881, 45882, 45883, 45884, 45885]
+[QUANT-RECOMP] Layer 0: Dequantized hidden_states
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1, self._idx=7: hidden_states chunk sizes=[46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 13108, 3584]), seq_len=13108
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: position_ids sizes=[13108, 13108, 13108, 13108, 13108, 13108, 13108, 13108]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: position_ids shapes=[[1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108]]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: extracting chunk [13108:26216]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: final stored_position_ids shape=torch.Size([1, 13108]), sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777]
+[QUANT-RECOMP] Layer 0: Dequantized hidden_states
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7, self._idx=9: hidden_states chunk sizes=[46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 13108, 3584]), seq_len=13108
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids sizes=[13108, 13108, 13108, 13108, 13108, 13108, 13108, 13108]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids shapes=[[1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108]]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: extracting chunk [91756:104864]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: final stored_position_ids shape=torch.Size([1, 13108]), sample=[72092, 72093, 72094, 72095, 72096, 72097, 72098, 72099, 72100, 72101]
+[QUANT-RECOMP] Layer 0: Dequantized hidden_states
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5, self._idx=11: hidden_states chunk sizes=[46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 13108, 3584]), seq_len=13108
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids sizes=[13108, 13108, 13108, 13108, 13108, 13108, 13108, 13108]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids shapes=[[1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108]]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: extracting chunk [65540:78648]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: final stored_position_ids shape=torch.Size([1, 13108]), sample=[58984, 58985, 58986, 58987, 58988, 58989, 58990, 58991, 58992, 58993]
+[QUANT-RECOMP] Layer 0: Dequantized hidden_states
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3, self._idx=13: hidden_states chunk sizes=[46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072, 46979072]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 13108, 3584]), seq_len=13108
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids sizes=[13108, 13108, 13108, 13108, 13108, 13108, 13108, 13108]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids shapes=[[1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108], [1, 13108]]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: extracting chunk [39324:52432]
+[DEBUG-QUANT-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: final stored_position_ids shape=torch.Size([1, 13108]), sample=[45876, 45877, 45878, 45879, 45880, 45881, 45882, 45883, 45884, 45885]
+[LOCAL_SCALE] kv_cache: Using rank-local max=28.875000, scale=0.227362
+[LOCAL_SCALE] kv_cache: Using rank-local max=9.625000, scale=0.075787
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.066929, 0.227362], avg=0.144587, ratio=3.40x
+[LOCAL_SCALE] ⚠️  9 scales < 0.2 detected (smallest: 0.066929). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank6]:     main()
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank6]:     elapsed_ms = run_prefill_hybrid(
+[rank6]:                  ^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank6]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank6]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank6]:     output = func(self, *args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank6]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank6]:     return F.linear(input, self.weight, self.bias)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 6 has a total capacity of 23.58 GiB of which 870.38 MiB is free. Process 2024136 has 22.72 GiB memory in use. Of the allocated memory 17.51 GiB is allocated by PyTorch, and 4.82 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank3]:     main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank3]:     elapsed_ms = run_prefill_hybrid(
+[rank3]:                  ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank3]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank3]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank3]:     return F.linear(input, self.weight, self.bias)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 3 has a total capacity of 23.58 GiB of which 1.21 GiB is free. Process 2024128 has 22.37 GiB memory in use. Of the allocated memory 17.51 GiB is allocated by PyTorch, and 4.47 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank5]:     main()
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank5]:     elapsed_ms = run_prefill_hybrid(
+[rank5]:                  ^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank5]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank5]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank5]:     output = func(self, *args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank5]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank5]:     return F.linear(input, self.weight, self.bias)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 5 has a total capacity of 23.58 GiB of which 870.38 MiB is free. Process 2024131 has 22.72 GiB memory in use. Of the allocated memory 17.51 GiB is allocated by PyTorch, and 4.82 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank1]:     main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank1]:     elapsed_ms = run_prefill_hybrid(
+[rank1]:                  ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank1]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 1 has a total capacity of 23.58 GiB of which 690.38 MiB is free. Process 2024126 has 22.90 GiB memory in use. Of the allocated memory 17.51 GiB is allocated by PyTorch, and 4.99 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank7]:     main()
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank7]:     elapsed_ms = run_prefill_hybrid(
+[rank7]:                  ^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank7]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank7]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank7]:     output = func(self, *args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank7]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank7]:     return F.linear(input, self.weight, self.bias)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 7 has a total capacity of 23.58 GiB of which 874.38 MiB is free. Process 2024137 has 22.72 GiB memory in use. Of the allocated memory 17.50 GiB is allocated by PyTorch, and 4.82 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank0]:     elapsed_ms = run_prefill_hybrid(
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 0 has a total capacity of 23.58 GiB of which 710.38 MiB is free. Process 2024125 has 22.88 GiB memory in use. Of the allocated memory 17.51 GiB is allocated by PyTorch, and 4.99 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 348, in <module>
+[rank2]:     main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 310, in main
+[rank2]:     elapsed_ms = run_prefill_hybrid(
+[rank2]:                  ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 112, in run_prefill_hybrid
+[rank2]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank2]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank2]:     return F.linear(input, self.weight, self.bias)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 2 has a total capacity of 23.58 GiB of which 1.20 GiB is free. Process 2024127 has 22.37 GiB memory in use. Of the allocated memory 17.50 GiB is allocated by PyTorch, and 4.47 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W1113 16:35:35.246353452 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank6]:[W1113 16:35:35.664643768 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 28 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank3]:[W1113 16:35:36.697481400 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 28 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank1]:[W1113 16:35:36.701145538 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 28 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank0]:[W1113 16:35:36.122665388 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank7]:[W1113 16:35:36.135974183 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 28 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank2]:[W1113 16:35:36.146262961 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 28 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+W1113 16:35:36.666000 1152481 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1152573 closing signal SIGTERM
+W1113 16:35:36.666000 1152481 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1152575 closing signal SIGTERM
+W1113 16:35:36.667000 1152481 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1152577 closing signal SIGTERM
+W1113 16:35:36.667000 1152481 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1152578 closing signal SIGTERM
+W1113 16:35:36.668000 1152481 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1152580 closing signal SIGTERM
+E1113 16:35:37.391000 1152481 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 1152574) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_hybrid.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2025-11-13_16:35:36
+  host      : bf31514e1131
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1152576)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2025-11-13_16:35:36
+  host      : bf31514e1131
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 1152579)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-11-13_16:35:36
+  host      : bf31514e1131
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1152574)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-800b.qdstrm'
+[1/2] [0%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [0%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [7%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [8%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [5%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [6%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [7%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [5%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [0%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [5%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [6%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [7%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [8%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [9%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [10%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [11%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [12%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [13%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [14%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=15%                        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=16%                        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=17%                        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [==18%                       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [==19%                       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [==20%                       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [==21%                       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [===22%                      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [===23%                      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [===24%                      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [====25%                     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [====26%                     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [====27%                     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [====28%                     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=====29%                    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=====30%                    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=====31%                    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=====32%                    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [======33%                   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [======34%                   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [======35%                   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=======36%                  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=======37%                  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=======38%                  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=======39%                  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [========40%                 ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [========41%                 ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [========42%                 ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=========43%                ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=========44%                ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=========45%                ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [=========46%                ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [==========47%               ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [==========48%               ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [==========49%               ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [===========50%              ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [===========51%              ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [===========52%              ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [===========53%              ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [============54%             ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [========================100%] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/2] [========================100%] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep
+[2/2] [0%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [1%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [2%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [3%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [4%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [5%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [6%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [7%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [8%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [9%                          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [10%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [11%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [12%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [13%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [14%                         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=15%                        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=16%                        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=17%                        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==18%                       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==19%                       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==20%                       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==21%                       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===22%                      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===23%                      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===24%                      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [====25%                     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [====26%                     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [====27%                     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [====28%                     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=====29%                    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=====30%                    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=====31%                    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=====32%                    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [======33%                   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [======34%                   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [======35%                   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=======36%                  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=======37%                  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=======38%                  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=======39%                  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [========40%                 ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [========41%                 ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [========42%                 ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=========43%                ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=========44%                ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=========45%                ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=========46%                ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==========47%               ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==========48%               ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==========49%               ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===========50%              ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===========51%              ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===========52%              ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===========53%              ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [============54%             ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [============55%             ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [============56%             ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [============57%             ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=============58%            ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=============59%            ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=============60%            ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==============61%           ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==============62%           ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==============63%           ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==============64%           ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===============65%          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===============66%          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===============67%          ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [================68%         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [================69%         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [================70%         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [================71%         ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=================72%        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=================73%        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=================74%        ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==================75%       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==================76%       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==================77%       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [==================78%       ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===================79%      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===================80%      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===================81%      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [===================82%      ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [====================83%     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [====================84%     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [====================85%     ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=====================86%    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=====================87%    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=====================88%    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=====================89%    ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [======================90%   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [======================91%   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [======================92%   ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=======================93%  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=======================94%  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=======================95%  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [=======================96%  ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [========================97% ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [========================98% ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [========================99% ] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [========================100%] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite[2/2] [========================100%] hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_comprehensive/hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.nsys-rep
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_comprehensive/hybrid_cp8_seq131072_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite

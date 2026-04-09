@@ -1,0 +1,141 @@
+W0326 02:11:24.098000 1649707 torch/distributed/run.py:766] 
+W0326 02:11:24.098000 1649707 torch/distributed/run.py:766] *****************************************
+W0326 02:11:24.098000 1649707 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0326 02:11:24.098000 1649707 torch/distributed/run.py:766] *****************************************
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 2
+Hybrid Method: QUANT-RECOMP
+Keep Ratio: 0.8
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 82.65it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.53it/s]
+Setting up quant-recomp hybrid transform...
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[CP-TP-DETECT] Using conservative estimate: CP=1, TP=2
+[CP-TP-DETECT] Using conservative estimate: CP=1, TP=2
+✓ Quantized recomputation ready (quant-recomp mode)
+✓ quant-recomp transform ready
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=21.875000, scale=0.172244
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.172244
+[QUANT-VERIFY] layer=0, scale=0.172244, x_range=[-5.000, 21.875], q_range=[-29, 127], sample: x=0.469, q=3, expected_q≈3
+[QUANT-RECOMP] Layer 0: Quantized hidden_states, scale=0.172244
+[DEQUANT-VERIFY] layer=0, scale=0.172244, q_range=[-29, 127], deq_range=[-5.000, 21.875], sample: q=1, deq=0.172, expected_deq≈0.172
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Using rank-local max=28.000000, scale=0.220472
+[QUANT-VERIFY] layer=1, scale=0.220472, x_range=[-5.125, 28.000], q_range=[-23, 127], sample: x=0.000, q=0, expected_q≈0
+[DEQUANT-VERIFY] layer=1, scale=0.091535, q_range=[-56, 127], deq_range=[-5.125, 11.625], sample: q=0, deq=0.000, expected_deq≈0.000
+[LOCAL_SCALE] kv_cache: Using rank-local max=8.437500, scale=0.066437
+[QUANT-VERIFY] layer=2, scale=0.066437, x_range=[-8.312, 8.438], q_range=[-125, 127], sample: x=-0.011, q=0, expected_q≈0
+[DEQUANT-VERIFY] layer=2, scale=0.062008, q_range=[-127, 105], deq_range=[-7.875, 6.500], sample: q=-7, deq=-0.434, expected_deq≈-0.434
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.057579, 0.220472], avg=0.147785, ratio=3.83x
+[LOCAL_SCALE] ⚠️  8 scales < 0.2 detected (smallest: 0.057579). These tensors have very small values and may lose precision.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank0]:     hybrid.main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank0]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 144, in run_prefill_hybrid
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank0]:     outputs: BaseModelOutputWithPast = self.model(
+[rank0]:                                        ^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank0]:     layer_outputs = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank0]:     hidden_states = self.mlp(hidden_states)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank0]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank0]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 23.58 GiB of which 710.38 MiB is free. Process 140546 has 22.88 GiB memory in use. Of the allocated memory 21.10 GiB is allocated by PyTorch, and 1.40 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W326 02:11:42.413231906 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0326 02:11:43.658000 1649707 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1649800 closing signal SIGTERM
+E0326 02:11:45.981000 1649707 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 1649799) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-03-26_02:11:43
+  host      : 4b5a0bfcbbb2
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1649799)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-30bd.qdstrm'
+[1/1] [0%                          ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [5%                          ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [9%                          ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [12%                         ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/hybrid-quant-recomp_cp2_seq65536_--rotate_allgather_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep

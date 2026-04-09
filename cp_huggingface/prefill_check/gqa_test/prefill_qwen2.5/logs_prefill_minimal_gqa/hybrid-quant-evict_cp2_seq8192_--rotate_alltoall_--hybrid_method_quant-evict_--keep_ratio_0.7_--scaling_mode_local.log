@@ -1,0 +1,83 @@
+W0326 01:47:24.654000 1637351 torch/distributed/run.py:766] 
+W0326 01:47:24.654000 1637351 torch/distributed/run.py:766] *****************************************
+W0326 01:47:24.654000 1637351 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0326 01:47:24.654000 1637351 torch/distributed/run.py:766] *****************************************
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 8192
+Batch Size: 1
+CP Size: 2
+Hybrid Method: QUANT-EVICT
+Keep Ratio: 0.7
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 85.13it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 96.15it/s]
+Setting up quant-evict hybrid transform...
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Applied quant ring patching for alltoall rotation
+✓ quant-evict transform ready
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=173.000000, scale=1.362205
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=1.362205
+[QUANT-VERIFY] layer=0, scale=1.362205, x_range=[-165.000, 173.000], q_range=[-121, 127], sample: x=1.594, q=1, expected_q≈1
+[QUANT-INFO] all-to-all: extracted output_split_sizes=[0, 1]
+[QUANT-HIT] Applying INT8 to KV cache communication (all_to_all_single): shape=(1,), dtype=torch.float32
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.362205, scale=0.010726
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.010726
+[QUANT-VERIFY] layer=0, scale=0.010726, x_range=[1.362, 1.362], q_range=[127, 127], sample: x=1.362, q=127, expected_q≈127
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=0.010726
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=0.010726, q_range=[127, 127], deq_range=[1.362, 1.362], sample: q=127, deq=1.362, expected_deq≈1.362
+[DEQUANT-OP] Using split-based dequantization for all-to-all (split_sizes=[0, 1])
+[DEQUANT-VERIFY] layer=1, scale=1.362205, q_range=[-121, 127], deq_range=[-164.000, 173.000], sample: q=0, deq=0.000, expected_deq≈0.000
+[LOCAL_SCALE] kv_cache: Using rank-local max=76.500000, scale=0.602362
+[QUANT-VERIFY] layer=1, scale=0.602362, x_range=[-42.750, 76.500], q_range=[-71, 127], sample: x=-2.375, q=-4, expected_q≈-4
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.602362, scale=0.004743
+[QUANT-VERIFY] layer=1, scale=0.004743, x_range=[0.602, 0.602], q_range=[127, 127], sample: x=0.602, q=127, expected_q≈127
+[DEQUANT-VERIFY] layer=2, scale=0.004588, q_range=[127, 127], deq_range=[0.583, 0.583], sample: q=127, deq=0.583, expected_deq≈0.583
+[LOCAL_SCALE] kv_cache: Using rank-local max=31.500000, scale=0.248031
+[QUANT-VERIFY] layer=2, scale=0.248031, x_range=[-31.500, 29.625], q_range=[-127, 119], sample: x=-0.028, q=0, expected_q≈0
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.248031, scale=0.001953
+[QUANT-VERIFY] layer=2, scale=0.001953, x_range=[0.248, 0.248], q_range=[127, 127], sample: x=0.248, q=127, expected_q≈127
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.103839, 1.362205], avg=0.354724, ratio=13.12x
+[LOCAL_SCALE] ⚠️  High scale variation detected (13.1x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.103839) may have higher quantization error
+[LOCAL_SCALE] ⚠️  6 scales < 0.2 detected (smallest: 0.103839). These tensors have very small values and may lose precision.
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.000818, 0.010726], avg=0.002793, ratio=13.12x
+[LOCAL_SCALE] ⚠️  High scale variation detected (13.1x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.000818) may have higher quantization error
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.000818). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+Warmup 2/3 completed
+Warmup 3/3 completed
+Input truncated: 8192 -> 5734 tokens (A=128, W=5606)
+Starting timed prefill: seq_len=5736, batch=1
+Prefill completed in 625.97 ms
+Prefill-only mode: skipped CP->TP KV rotation and decode
+Input reduction: 30.0%
+All metrics (comm load, overlap) will be extracted from NSys profiling
+✓ Unpatched alltoall rotater
+Results saved to results_prefill_minimal_gqa/hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-90dd.qdstrm'
+[1/1] [0%                          ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [5%                          ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [7%                          ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [9%                          ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [11%                         ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [12%                         ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [14%                         ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [============55%             ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [============56%             ] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/hybrid-quant-evict_cp2_seq8192_--rotate_alltoall_--hybrid_method_quant-evict_--keep_ratio_0.7_--scaling_mode_local.nsys-rep

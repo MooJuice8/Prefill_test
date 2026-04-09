@@ -1,0 +1,5 @@
+cp_size,tokens_per_gpu,tokens_per_gpu_label
+1,8192.0,8K
+2,8192.0,8K
+4,8192.0,8K
+8,8192.0,8K

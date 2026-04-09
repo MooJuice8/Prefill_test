@@ -1,0 +1,165 @@
+W0325 20:25:49.294000 1611870 torch/distributed/run.py:766] 
+W0325 20:25:49.294000 1611870 torch/distributed/run.py:766] *****************************************
+W0325 20:25:49.294000 1611870 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0325 20:25:49.294000 1611870 torch/distributed/run.py:766] *****************************************
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.11it/s]
+================================================================================
+BASELINE PREFILL LATENCY TEST
+================================================================================
+Model: NousResearch/Yarn-Llama-2-7b-128k
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 8
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 51.65it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 53.14it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.06it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 50.42it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 50.67it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.88it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 53.24it/s]
+Warmup 1/3 completed
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_baseline_gqa.py", line 18, in <module>
+[rank1]:     baseline.main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 225, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 77, in run_prefill
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 553, in forward
+[rank1]:     outputs: BaseModelOutputWithPast = self.model(
+[rank1]:                                        ^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 441, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank1]:     return super().__call__(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 290, in forward
+[rank1]:     hidden_states, self_attn_weights = self.self_attn(
+[rank1]:                                        ^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/llama/modeling_llama.py", line 247, in forward
+[rank1]:     attn_output, attn_weights = attention_interface(
+[rank1]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 167, in patched_sdpa_attention_forward
+[rank1]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank1]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank1]:     output = target_fn(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank1]:     return disable_fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank1]:     return DTensor._op_dispatcher.dispatch(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank1]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank1]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank1]:     return _templated_ring_attention(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_gqa_patch.py", line 286, in patched_ring_attention
+[rank1]:     sdpa_merger.step(out, logsumexp, partial)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 177, in step
+[rank1]:     self._merge_one(out, lse, partial)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 146, in _merge_one
+[rank1]:     out = out - F.sigmoid(block_lse - lse) * (out - block_out)
+[rank1]:                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 128.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 58.38 MiB is free. Process 98931 has 23.52 GiB memory in use. Of the allocated memory 22.93 GiB is allocated by PyTorch, and 214.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+W0325 20:26:30.027000 1611870 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1611962 closing signal SIGTERM
+W0325 20:26:30.028000 1611870 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1611964 closing signal SIGTERM
+W0325 20:26:30.029000 1611870 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1611965 closing signal SIGTERM
+W0325 20:26:30.031000 1611870 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1611966 closing signal SIGTERM
+W0325 20:26:30.032000 1611870 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1611967 closing signal SIGTERM
+W0325 20:26:30.033000 1611870 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1611968 closing signal SIGTERM
+W0325 20:26:30.034000 1611870 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1611969 closing signal SIGTERM
+E0325 20:26:31.153000 1611870 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 1611963) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_baseline_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-03-25_20:26:30
+  host      : 4b5a0bfcbbb2
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1611963)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-d5e6.qdstrm'
+[1/1] [0%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [0%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [0%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [0%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [5%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [6%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [7%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [8%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [9%                          ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [10%                         ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [11%                         ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [12%                         ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [13%                         ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [14%                         ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=15%                        ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=16%                        ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=17%                        ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [==18%                       ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [==19%                       ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [==20%                       ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [==21%                       ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [===22%                      ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [===23%                      ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [===24%                      ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [====25%                     ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [====26%                     ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [====27%                     ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [====28%                     ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=====29%                    ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=====30%                    ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=====31%                    ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=====32%                    ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [======33%                   ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [======34%                   ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [======35%                   ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=======36%                  ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=======37%                  ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=======38%                  ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=======39%                  ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [========40%                 ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [========41%                 ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [========42%                 ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=========43%                ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=========44%                ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=========45%                ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [=========46%                ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [==========47%               ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [==========48%               ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [==========49%               ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [===========50%              ] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [========================100%] baseline_cp8_seq65536_--rotate_allgather.nsys-rep[1/1] [========================100%] baseline_cp8_seq65536_--rotate_allgather.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/baseline_cp8_seq65536_--rotate_allgather.nsys-rep

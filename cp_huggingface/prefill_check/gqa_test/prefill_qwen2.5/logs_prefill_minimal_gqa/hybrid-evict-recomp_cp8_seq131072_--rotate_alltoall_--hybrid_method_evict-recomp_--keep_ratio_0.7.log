@@ -1,0 +1,372 @@
+W0326 06:16:43.407000 1737334 torch/distributed/run.py:766] 
+W0326 06:16:43.407000 1737334 torch/distributed/run.py:766] *****************************************
+W0326 06:16:43.407000 1737334 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0326 06:16:43.407000 1737334 torch/distributed/run.py:766] *****************************************
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 59.54it/s]
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 131072
+Batch Size: 1
+CP Size: 8
+Hybrid Method: EVICT-RECOMP
+Keep Ratio: 0.7
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.38it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.49it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.51it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.62it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.96it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.34it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.45it/s]
+Setting up evict-recomp hybrid transform...
+[GQA-DEBUG][config] num_heads=28 num_kv_heads=4 gqa_active=True
+[CP-TP-DETECT] Inferred CP=4, TP=2 from world_size=8
+[CP-TP-DETECT] Inferred CP=4, TP=2 from world_size=8
+✓ Standalone recomputation ready
+✓ evict-recomp transform ready
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 1/3 completed
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 2/3 completed
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 3/3 completed
+Input truncated: 131072 -> 91750 tokens (A=128, W=91622)
+Starting timed prefill: seq_len=91760, batch=1
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank5]:     hybrid.main()
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank5]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank5]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 224, in run_prefill_hybrid
+[rank5]:     outputs = model(input_ids, position_ids=position_ids, use_cache=True)
+[rank5]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank5]:     output = func(self, *args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank5]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank5]:     return F.linear(input, self.weight, self.bias)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 5 has a total capacity of 23.58 GiB of which 1.59 GiB is free. Process 235093 has 21.99 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 666.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank0]:     hybrid.main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank0]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 224, in run_prefill_hybrid
+[rank0]:     outputs = model(input_ids, position_ids=position_ids, use_cache=True)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 0 has a total capacity of 23.58 GiB of which 1.60 GiB is free. Process 235088 has 21.97 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 652.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank6]:     hybrid.main()
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank6]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank6]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 224, in run_prefill_hybrid
+[rank6]:     outputs = model(input_ids, position_ids=position_ids, use_cache=True)
+[rank6]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank6]:     output = func(self, *args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank6]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank6]:     return F.linear(input, self.weight, self.bias)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 6 has a total capacity of 23.58 GiB of which 1.59 GiB is free. Process 235094 has 21.99 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 666.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank7]:     hybrid.main()
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank7]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank7]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 224, in run_prefill_hybrid
+[rank7]:     outputs = model(input_ids, position_ids=position_ids, use_cache=True)
+[rank7]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank7]:     output = func(self, *args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank7]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank7]:     return F.linear(input, self.weight, self.bias)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 7 has a total capacity of 23.58 GiB of which 1.59 GiB is free. Process 235095 has 21.99 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 666.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank3]:     hybrid.main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank3]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank3]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 224, in run_prefill_hybrid
+[rank3]:     outputs = model(input_ids, position_ids=position_ids, use_cache=True)
+[rank3]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank3]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank3]:     return F.linear(input, self.weight, self.bias)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 3 has a total capacity of 23.58 GiB of which 1.55 GiB is free. Process 235091 has 22.03 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 708.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank4]:     hybrid.main()
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank4]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank4]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 224, in run_prefill_hybrid
+[rank4]:     outputs = model(input_ids, position_ids=position_ids, use_cache=True)
+[rank4]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank4]:     return self._call_impl(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank4]:     return forward_call(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank4]:     output = func(self, *args, **kwargs)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank4]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank4]:     return self._call_impl(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank4]:     return forward_call(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank4]:     return F.linear(input, self.weight, self.bias)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 4 has a total capacity of 23.58 GiB of which 1.59 GiB is free. Process 235092 has 21.99 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 666.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank2]:     hybrid.main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank2]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank2]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 224, in run_prefill_hybrid
+[rank2]:     outputs = model(input_ids, position_ids=position_ids, use_cache=True)
+[rank2]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank2]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank2]:     return F.linear(input, self.weight, self.bias)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 2 has a total capacity of 23.58 GiB of which 1.55 GiB is free. Process 235090 has 22.03 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 708.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py", line 18, in <module>
+[rank1]:     hybrid.main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 428, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank1]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 224, in run_prefill_hybrid
+[rank1]:     outputs = model(input_ids, position_ids=position_ids, use_cache=True)
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank1]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 1 has a total capacity of 23.58 GiB of which 1.85 GiB is free. Process 235089 has 21.72 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 392.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W326 06:17:42.155763994 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0326 06:17:44.188000 1737334 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1737426 closing signal SIGTERM
+W0326 06:17:44.189000 1737334 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1737427 closing signal SIGTERM
+W0326 06:17:44.190000 1737334 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1737428 closing signal SIGTERM
+W0326 06:17:44.192000 1737334 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1737430 closing signal SIGTERM
+E0326 06:17:44.257000 1737334 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 5 (pid: 1737431) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_hybrid_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-03-26_06:17:44
+  host      : 4b5a0bfcbbb2
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 1737432)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-03-26_06:17:44
+  host      : 4b5a0bfcbbb2
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 1737433)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-03-26_06:17:44
+  host      : 4b5a0bfcbbb2
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 1737431)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-df7d.qdstrm'
+[1/1] [0%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [0%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [0%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [0%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [5%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [6%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [7%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [8%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [9%                          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [10%                         ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [11%                         ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [12%                         ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [13%                         ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [14%                         ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=15%                        ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=16%                        ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=17%                        ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [==18%                       ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [==19%                       ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [==20%                       ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [==21%                       ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [===22%                      ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [===23%                      ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [===24%                      ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [====25%                     ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [====26%                     ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [====27%                     ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [====28%                     ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=====29%                    ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=====30%                    ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=====31%                    ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=====32%                    ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [======33%                   ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [======34%                   ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [======35%                   ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=======36%                  ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=======37%                  ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=======38%                  ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=======39%                  ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [========40%                 ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [========41%                 ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [========42%                 ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=========43%                ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=========44%                ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=========45%                ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=========46%                ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [==========47%               ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [==========48%               ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [==========49%               ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [===========50%              ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [===========51%              ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [===========52%              ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [===========53%              ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [============54%             ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [============55%             ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [============56%             ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [============57%             ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=============58%            ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=============59%            ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [=============60%            ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [==============61%           ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [===============66%          ] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [========================100%] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep[1/1] [========================100%] hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/hybrid-evict-recomp_cp8_seq131072_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.7.nsys-rep

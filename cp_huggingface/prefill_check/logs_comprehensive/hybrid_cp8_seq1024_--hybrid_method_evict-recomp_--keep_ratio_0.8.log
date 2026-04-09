@@ -1,0 +1,608 @@
+W1113 14:29:47.804000 1112378 torch/distributed/run.py:766] 
+W1113 14:29:47.804000 1112378 torch/distributed/run.py:766] *****************************************
+W1113 14:29:47.804000 1112378 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1113 14:29:47.804000 1112378 torch/distributed/run.py:766] *****************************************
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 1024
+Batch Size: 1
+CP Size: 8
+Hybrid Method: EVICT-RECOMP
+Keep Ratio: 0.8
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.64it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 86.96it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.30it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 88.98it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 86.40it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.85it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 87.82it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 73.20it/s]
+Setting up evict-recomp hybrid transform...
+[CP-TP-DETECT] Inferred CP=4, TP=2 from world_size=8
+[CP-TP-DETECT] Inferred CP=4, TP=2 from world_size=8
+✓ Standalone recomputation ready
+✓ evict-recomp transform ready
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=3: local position_ids shape=torch.Size([1, 104]), size=104, sample=[361, 362, 363, 364, 365, 366, 367, 368, 369, 370]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=5: local position_ids shape=torch.Size([1, 104]), size=104, sample=[465, 466, 467, 468, 469, 470, 471, 472, 473, 474][DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=3: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=5: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=0: local position_ids shape=torch.Size([1, 104]), size=104, sample=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=0: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=2: local position_ids shape=torch.Size([1, 104]), size=104, sample=[104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=2: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=1: local position_ids shape=torch.Size([1, 104]), size=104, sample=[52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=1: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=4: local position_ids shape=torch.Size([1, 104]), size=104, sample=[413, 414, 415, 416, 417, 418, 419, 420, 421, 422]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=4: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=7: local position_ids shape=torch.Size([1, 104]), size=104, sample=[569, 570, 571, 572, 573, 574, 575, 576, 577, 578]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=7: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=6: local position_ids shape=torch.Size([1, 104]), size=104, sample=[517, 518, 519, 520, 521, 522, 523, 524, 525, 526]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=6: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids total_size=832
+[DEBUG-RECOMP-EXCHANGE] Layer 0: hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0, self._idx=1: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1, self._idx=1: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4, self._idx=1: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7, self._idx=1: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: extracting chunk [0:104][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: extracting chunk [104:208]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: our_position_ids_shape=(1, 104), seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: our_position_ids_shape=(1, 104), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6, self._idx=1: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: extracting chunk [416:520]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: extracting chunk [728:832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: extracting chunk [624:728]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: final stored_position_ids shape=torch.Size([1, 104]), sample=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: our_position_ids_shape=(1, 104), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: hidden_states seq_len=104, position_ids seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: final stored_position_ids shape=torch.Size([1, 104]), sample=[52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: final stored_position_ids shape=torch.Size([1, 104]), sample=[413, 414, 415, 416, 417, 418, 419, 420, 421, 422][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3, self._idx=1: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: final stored_position_ids shape=torch.Size([1, 104]), sample=[569, 570, 571, 572, 573, 574, 575, 576, 577, 578]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: final stored_position_ids shape=torch.Size([1, 104]), sample=[517, 518, 519, 520, 521, 522, 523, 524, 525, 526]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: extracting chunk [312:416]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2, self._idx=1: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5, self._idx=1: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: final stored_position_ids shape=torch.Size([1, 104]), sample=[361, 362, 363, 364, 365, 366, 367, 368, 369, 370]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: extracting chunk [208:312]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: extracting chunk [520:624]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: final stored_position_ids shape=torch.Size([1, 104]), sample=[104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: final stored_position_ids shape=torch.Size([1, 104]), sample=[465, 466, 467, 468, 469, 470, 471, 472, 473, 474]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6, self._idx=3: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7, self._idx=3: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: extracting chunk [728:832][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: extracting chunk [624:728]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: our_position_ids_shape=(1, 104), seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: our_position_ids_shape=(1, 104), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5, self._idx=3: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: final stored_position_ids shape=torch.Size([1, 104]), sample=[569, 570, 571, 572, 573, 574, 575, 576, 577, 578][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: final stored_position_ids shape=torch.Size([1, 104]), sample=[517, 518, 519, 520, 521, 522, 523, 524, 525, 526]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: hidden_states seq_len=104, position_ids seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: hidden_states seq_len=104, position_ids seq_len=104
+
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: extracting chunk [520:624]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: final stored_position_ids shape=torch.Size([1, 104]), sample=[465, 466, 467, 468, 469, 470, 471, 472, 473, 474]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5, self._idx=5: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4, self._idx=3: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2, self._idx=3: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: extracting chunk [520:624]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4, self._idx=5: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: our_position_ids_shape=(1, 104), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3, self._idx=5: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: extracting chunk [416:520]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: our_position_ids_shape=(1, 104), seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: extracting chunk [208:312]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: our_position_ids_shape=(1, 104), seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: extracting chunk [416:520]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: final stored_position_ids shape=torch.Size([1, 104]), sample=[465, 466, 467, 468, 469, 470, 471, 472, 473, 474]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: extracting chunk [312:416]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: final stored_position_ids shape=torch.Size([1, 104]), sample=[413, 414, 415, 416, 417, 418, 419, 420, 421, 422]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: final stored_position_ids shape=torch.Size([1, 104]), sample=[413, 414, 415, 416, 417, 418, 419, 420, 421, 422]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: final stored_position_ids shape=torch.Size([1, 104]), sample=[361, 362, 363, 364, 365, 366, 367, 368, 369, 370]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: final stored_position_ids shape=torch.Size([1, 104]), sample=[104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3, self._idx=7: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2, self._idx=7: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1, self._idx=7: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2, self._idx=5: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: extracting chunk [312:416]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: extracting chunk [208:312]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: extracting chunk [104:208]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: extracting chunk [208:312]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0, self._idx=5: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: final stored_position_ids shape=torch.Size([1, 104]), sample=[361, 362, 363, 364, 365, 366, 367, 368, 369, 370][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: final stored_position_ids shape=torch.Size([1, 104]), sample=[104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: final stored_position_ids shape=torch.Size([1, 104]), sample=[52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1, self._idx=3: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: final stored_position_ids shape=torch.Size([1, 104]), sample=[104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: extracting chunk [0:104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: extracting chunk [104:208]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: final stored_position_ids shape=torch.Size([1, 104]), sample=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1, self._idx=9: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7, self._idx=9: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0, self._idx=9: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0, self._idx=7: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: extracting chunk [104:208]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: extracting chunk [728:832]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: our_position_ids_shape=(1, 104), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: extracting chunk [0:104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: final stored_position_ids shape=torch.Size([1, 104]), sample=[52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: extracting chunk [0:104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: final stored_position_ids shape=torch.Size([1, 104]), sample=[52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: final stored_position_ids shape=torch.Size([1, 104]), sample=[569, 570, 571, 572, 573, 574, 575, 576, 577, 578]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: final stored_position_ids shape=torch.Size([1, 104]), sample=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: hidden_states seq_len=104, position_ids seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: final stored_position_ids shape=torch.Size([1, 104]), sample=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6, self._idx=7: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: extracting chunk [624:728]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7, self._idx=11: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: final stored_position_ids shape=torch.Size([1, 104]), sample=[517, 518, 519, 520, 521, 522, 523, 524, 525, 526]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5, self._idx=11: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: hidden_states seq_len=104, position_ids seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6, self._idx=9: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6, self._idx=11: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7, self._idx=5: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: extracting chunk [728:832]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: extracting chunk [520:624]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: our_position_ids_shape=(1, 104), seq_len=104
+
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: extracting chunk [624:728]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: extracting chunk [624:728]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: extracting chunk [728:832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: final stored_position_ids shape=torch.Size([1, 104]), sample=[569, 570, 571, 572, 573, 574, 575, 576, 577, 578]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: final stored_position_ids shape=torch.Size([1, 104]), sample=[465, 466, 467, 468, 469, 470, 471, 472, 473, 474]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: final stored_position_ids shape=torch.Size([1, 104]), sample=[517, 518, 519, 520, 521, 522, 523, 524, 525, 526]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: final stored_position_ids shape=torch.Size([1, 104]), sample=[517, 518, 519, 520, 521, 522, 523, 524, 525, 526][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: hidden_states seq_len=104, position_ids seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: final stored_position_ids shape=torch.Size([1, 104]), sample=[569, 570, 571, 572, 573, 574, 575, 576, 577, 578]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4, self._idx=9: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: extracting chunk [416:520]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5, self._idx=13: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4, self._idx=11: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3, self._idx=13: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: extracting chunk [520:624]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4, self._idx=13: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: our_position_ids_shape=(1, 104), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: extracting chunk [416:520]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: final stored_position_ids shape=torch.Size([1, 104]), sample=[413, 414, 415, 416, 417, 418, 419, 420, 421, 422][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: extracting chunk [312:416]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: hidden_states seq_len=104, position_ids seq_len=104[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: our_position_ids_shape=(1, 104), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: extracting chunk [416:520]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5, self._idx=7: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: final stored_position_ids shape=torch.Size([1, 104]), sample=[465, 466, 467, 468, 469, 470, 471, 472, 473, 474]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: final stored_position_ids shape=torch.Size([1, 104]), sample=[413, 414, 415, 416, 417, 418, 419, 420, 421, 422]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: final stored_position_ids shape=torch.Size([1, 104]), sample=[361, 362, 363, 364, 365, 366, 367, 368, 369, 370]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: final stored_position_ids shape=torch.Size([1, 104]), sample=[413, 414, 415, 416, 417, 418, 419, 420, 421, 422]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: extracting chunk [520:624]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: final stored_position_ids shape=torch.Size([1, 104]), sample=[465, 466, 467, 468, 469, 470, 471, 472, 473, 474]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2, self._idx=11: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2, self._idx=13: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: extracting chunk [208:312]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: extracting chunk [208:312]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: final stored_position_ids shape=torch.Size([1, 104]), sample=[104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: final stored_position_ids shape=torch.Size([1, 104]), sample=[104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3, self._idx=9: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: extracting chunk [312:416]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: final stored_position_ids shape=torch.Size([1, 104]), sample=[361, 362, 363, 364, 365, 366, 367, 368, 369, 370]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0, self._idx=13: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0, self._idx=3: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: extracting chunk [0:104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: final stored_position_ids shape=torch.Size([1, 104]), sample=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: extracting chunk [0:104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1, self._idx=11: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: extracting chunk [104:208]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3, self._idx=3: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: final stored_position_ids shape=torch.Size([1, 104]), sample=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: final stored_position_ids shape=torch.Size([1, 104]), sample=[52, 53, 54, 55, 56, 57, 58, 59, 60, 61][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: hidden_states seq_len=104, position_ids seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: extracting chunk [312:416]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: final stored_position_ids shape=torch.Size([1, 104]), sample=[361, 362, 363, 364, 365, 366, 367, 368, 369, 370]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7, self._idx=13: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: extracting chunk [728:832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6, self._idx=5: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: final stored_position_ids shape=torch.Size([1, 104]), sample=[569, 570, 571, 572, 573, 574, 575, 576, 577, 578]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: extracting chunk [624:728]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1, self._idx=5: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: final stored_position_ids shape=torch.Size([1, 104]), sample=[517, 518, 519, 520, 521, 522, 523, 524, 525, 526]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: extracting chunk [104:208]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: final stored_position_ids shape=torch.Size([1, 104]), sample=[52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4, self._idx=7: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: extracting chunk [416:520]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7, self._idx=7: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: final stored_position_ids shape=torch.Size([1, 104]), sample=[413, 414, 415, 416, 417, 418, 419, 420, 421, 422]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: extracting chunk [728:832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: final stored_position_ids shape=torch.Size([1, 104]), sample=[569, 570, 571, 572, 573, 574, 575, 576, 577, 578]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2, self._idx=9: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5, self._idx=9: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: extracting chunk [208:312]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: extracting chunk [520:624]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: final stored_position_ids shape=torch.Size([1, 104]), sample=[104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: final stored_position_ids shape=torch.Size([1, 104]), sample=[465, 466, 467, 468, 469, 470, 471, 472, 473, 474]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0, self._idx=11: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3, self._idx=11: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: extracting chunk [0:104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: our_position_ids_shape=(1, 104), seq_len=104
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: extracting chunk [312:416]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: final stored_position_ids shape=torch.Size([1, 104]), sample=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: final stored_position_ids shape=torch.Size([1, 104]), sample=[361, 362, 363, 364, 365, 366, 367, 368, 369, 370]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1, self._idx=13: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6, self._idx=13: hidden_states chunk sizes=[372736, 372736, 372736, 372736, 372736, 372736, 372736, 372736]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 104, 3584]), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: extracting chunk [104:208]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: position_ids sizes=[104, 104, 104, 104, 104, 104, 104, 104]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: position_ids shapes=[[1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104], [1, 104]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: offsets=[0, 104, 208, 312, 416, 520, 624, 728, 832]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: extracting chunk [624:728]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: our_position_ids_shape=(1, 104), seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: final stored_position_ids shape=torch.Size([1, 104]), sample=[52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: hidden_states seq_len=104, position_ids seq_len=104
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: final stored_position_ids shape=torch.Size([1, 104]), sample=[517, 518, 519, 520, 521, 522, 523, 524, 525, 526]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: hidden_states seq_len=104, position_ids seq_len=104
+Warmup 1/3 completed
+Warmup 2/3 completed
+Warmup 3/3 completed
+Input truncated: 1024 -> 819 tokens (A=128, W=691)
+Starting timed prefill: seq_len=832, batch=1
+Prefill completed in 123.58 ms
+Input reduction: 18.8%
+All metrics (comm load, overlap) will be extracted from NSys profiling
+[RECOMP-STANDALONE] Cleaning up...
+[CLEANUP] Cleaned up evict-recomp transform
+Results saved to results_comprehensive/hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+[W1113 14:30:05.442702752 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[W1113 14:30:05.457653425 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[W1113 14:30:05.483380500 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[W1113 14:30:05.505494499 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[W1113 14:30:05.511394294 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[W1113 14:30:05.517635832 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[W1113 14:30:05.518330556 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[W1113 14:30:05.541846022 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+Collecting data...
+Generating '/tmp/nsys-report-e306.qdstrm'
+[1/2] [0%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [0%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [5%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [6%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [0%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [5%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [6%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [7%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [8%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [9%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [10%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [11%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [12%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [13%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [14%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=15%                        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=16%                        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=17%                        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==18%                       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==19%                       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==20%                       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==21%                       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===22%                      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===23%                      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===24%                      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [====25%                     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [====26%                     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [====27%                     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [====28%                     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=====29%                    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=====30%                    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=====31%                    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=====32%                    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [======33%                   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [======34%                   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [======35%                   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=======36%                  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=======37%                  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=======38%                  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=======39%                  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========40%                 ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========41%                 ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========42%                 ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=========43%                ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=========44%                ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=========45%                ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [=========46%                ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==========47%               ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==========48%               ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [==========49%               ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===========50%              ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===========51%              ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===========52%              ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [===========53%              ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [============54%             ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [============55%             ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [============56%             ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========================100%] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/2] [========================100%] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep
+[2/2] [0%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [1%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [2%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [3%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [4%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [5%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [6%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [7%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [8%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [9%                          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [10%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [11%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [12%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [13%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [14%                         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=15%                        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=16%                        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=17%                        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==18%                       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==19%                       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==20%                       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==21%                       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===22%                      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===23%                      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===24%                      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====25%                     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====26%                     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====27%                     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====28%                     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====29%                    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====30%                    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====31%                    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====32%                    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======33%                   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======34%                   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======35%                   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======36%                  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======37%                  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======38%                  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======39%                  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========40%                 ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========41%                 ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========42%                 ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=========43%                ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=========44%                ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=========45%                ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=========46%                ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==========47%               ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==========48%               ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==========49%               ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===========50%              ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===========51%              ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===========52%              ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===========53%              ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [============54%             ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [============55%             ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [============56%             ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [============57%             ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=============58%            ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=============59%            ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=============60%            ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==============61%           ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==============62%           ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==============63%           ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==============64%           ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===============65%          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===============66%          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===============67%          ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [================68%         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [================69%         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [================70%         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [================71%         ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=================72%        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=================73%        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=================74%        ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==================75%       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==================76%       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==================77%       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [==================78%       ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===================79%      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===================80%      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===================81%      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [===================82%      ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====================83%     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====================84%     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [====================85%     ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====================86%    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====================87%    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====================88%    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=====================89%    ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======================90%   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======================91%   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [======================92%   ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======================93%  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======================94%  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======================95%  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [=======================96%  ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================97% ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================98% ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================99% ] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================100%] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite[2/2] [========================100%] hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_comprehensive/hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_comprehensive/hybrid_cp8_seq1024_--hybrid_method_evict-recomp_--keep_ratio_0.8.sqlite

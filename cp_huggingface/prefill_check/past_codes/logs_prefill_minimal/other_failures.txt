@@ -1,0 +1,1 @@
+baseline_cp2_seq4_--rotate_allgather (exit 1)

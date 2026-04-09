@@ -1,0 +1,83 @@
+W1120 07:13:59.405000 1167919 torch/distributed/run.py:766] 
+W1120 07:13:59.405000 1167919 torch/distributed/run.py:766] *****************************************
+W1120 07:13:59.405000 1167919 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1120 07:13:59.405000 1167919 torch/distributed/run.py:766] *****************************************
+================================================================================
+BASELINE PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 8
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 1
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.78it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 74.80it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 94.42it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.62it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.60it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 94.24it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 60.89it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.03it/s]
+[BASELINE] layer=0, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=1, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=2, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=3, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=4, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=5, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=6, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=7, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=8, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=9, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=10, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=11, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=12, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=13, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=14, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=15, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=16, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=17, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=18, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=19, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=20, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=21, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=22, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=23, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=24, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=25, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=26, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=27, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+Warmup 1/1 completed
+Starting timed prefill: seq_len=65536, batch=1
+[BASELINE] layer=28, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=29, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=30, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=31, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=32, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=33, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=34, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=35, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=36, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=37, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=38, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=39, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=40, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=41, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=42, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=43, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=44, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=45, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=46, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=47, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=48, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=49, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=50, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=51, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=52, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=53, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=54, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+[BASELINE] layer=55, buffer shape=torch.Size([58720256]), numel=58720256, dtype=torch.bfloat16, bytes=117440512
+Prefill completed in 9336.56 ms

@@ -1,0 +1,16 @@
+FROM nvcr.io/nvidia/pytorch:25.04-py3
+
+WORKDIR /workspace
+
+COPY cp_huggingface/prefill_check/prefill_only_requirements.txt /tmp/prefill_only_requirements.txt
+
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir -r /tmp/prefill_only_requirements.txt && \
+    pip install --no-cache-dir flash-attn==2.7.3 --no-build-isolation
+
+COPY cp_huggingface/prefill_check /workspace/cp_huggingface/prefill_check
+COPY llm_cp_yh/llm_cp /workspace/llm_cp_yh/llm_cp
+
+ENV PYTHONPATH=/workspace:/workspace/llm_cp_yh:/workspace/cp_huggingface/prefill_check
+
+CMD ["bash"]

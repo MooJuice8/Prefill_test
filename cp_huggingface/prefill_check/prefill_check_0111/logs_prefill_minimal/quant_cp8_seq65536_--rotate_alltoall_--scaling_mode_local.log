@@ -1,0 +1,232 @@
+W0112 06:06:42.130000 469578 torch/distributed/run.py:766] 
+W0112 06:06:42.130000 469578 torch/distributed/run.py:766] *****************************************
+W0112 06:06:42.130000 469578 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0112 06:06:42.130000 469578 torch/distributed/run.py:766] *****************************************
+================================================================================
+QUANTIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 8
+Scaling Mode: LOCAL
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.52it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 87.87it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.55it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.86it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.98it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.92it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.12it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.28it/s]
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Patched alltoall rotater for quant ring (scaling_mode=local)
+✓ Quantization transform ready (scaling_mode=local, rotate=alltoall)
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=180.000000, scale=1.417323
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=1.417323
+[QUANT-VERIFY] layer=0, scale=1.417323, x_range=[-174.000, 180.000], q_range=[-123, 127], sample: x=1.633, q=1, expected_q≈1
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(58720256,)
+[QUANT-INFO] all-to-all: extracted output_split_sizes=[0, 1, 0, 0, 0, 0, 0, 0]
+[QUANT-HIT] Applying INT8 to KV cache communication (all_to_all_single): shape=(1,), dtype=torch.float32
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.417323, scale=0.011160
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.011160
+[QUANT-VERIFY] layer=0, scale=0.011160, x_range=[1.417, 1.417], q_range=[127, 127], sample: x=1.417, q=127, expected_q≈127
+[QUANT-SCALE] layer=0, scale=0.011160, shape=(1,), numel=1
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=0.011160
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=0.011160, q_range=[127, 127], deq_range=[1.417, 1.417], sample: q=127, deq=1.417, expected_deq≈1.417
+[DEQUANT-OP] Using split-based dequantization for all-to-all (split_sizes=[0, 1, 0, 0, 0, 0, 0, 0])
+[DEQUANT-VERIFY] layer=1, scale=1.417323, q_range=[-122, 127], deq_range=[-173.000, 180.000], sample: q=1, deq=1.414, expected_deq≈1.417
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.417323, scale=0.011160
+[QUANT-VERIFY] layer=1, scale=0.011160, x_range=[1.417, 1.417], q_range=[127, 127], sample: x=1.417, q=127, expected_q≈127
+[QUANT-SCALE] layer=1, scale=0.011160, shape=(1,), numel=1
+[DEQUANT-VERIFY] layer=2, scale=0.011098, q_range=[127, 127], deq_range=[1.409, 1.409], sample: q=127, deq=1.409, expected_deq≈1.409
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.409449, scale=0.011098
+[QUANT-VERIFY] layer=2, scale=0.011098, x_range=[1.409, 1.409], q_range=[127, 127], sample: x=1.409, q=127, expected_q≈127
+[QUANT-SCALE] layer=2, scale=0.011098, shape=(1,), numel=1
+[QUANT-SCALE] layer=3, scale=0.011098, shape=(1,), numel=1
+[QUANT-SCALE] layer=4, scale=0.011098, shape=(1,), numel=1
+[QUANT-SCALE] ⚠️  First 5 layers using different scales: [0.01116002257913351, 0.01116002257913351, 0.011098022572696209, 0.011098022572696209, 0.011098022572696209]
+[LOCAL_SCALE] kv_cache: Using rank-local max=85.500000, scale=0.673228
+[QUANT-VERIFY] layer=1, scale=0.673228, x_range=[-85.500, 70.000], q_range=[-127, 104], sample: x=-2.438, q=-4, expected_q≈-4
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.005022, 0.011160], avg=0.009306, ratio=2.22x
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.005022). These tensors have very small values and may lose precision.
+[QUANT-SCALE] layer=9, scale=0.005053, shape=(1,), numel=1
+[LOCAL_SCALE] kv_cache: Using rank-local max=35.250000, scale=0.277559
+[QUANT-VERIFY] layer=2, scale=0.277559, x_range=[-35.250, 29.875], q_range=[-127, 108], sample: x=-1.156, q=-4, expected_q≈-4
+[QUANT-SCALE] layer=19, scale=0.002031, shape=(1,), numel=1
+[QUANT-SCALE] layer=29, scale=0.000895, shape=(1,), numel=1
+[QUANT-SCALE] layer=39, scale=0.001170, shape=(1,), numel=1
+[QUANT-SCALE] layer=49, scale=0.001186, shape=(1,), numel=1
+[QUANT-SCALE] layer=59, scale=0.001008, shape=(1,), numel=1
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.115157, 1.417323], avg=0.375049, ratio=12.31x
+[LOCAL_SCALE] ⚠️  High scale variation detected (12.3x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.115157) may have higher quantization error
+[LOCAL_SCALE] ⚠️  6 scales < 0.2 detected (smallest: 0.115157). These tensors have very small values and may lose precision.
+[QUANT-SCALE] layer=69, scale=0.000957, shape=(1,), numel=1
+[QUANT-SCALE] layer=79, scale=0.000957, shape=(1,), numel=1
+[QUANT-SCALE] layer=89, scale=0.001031, shape=(1,), numel=1
+[QUANT-SCALE] layer=99, scale=0.001496, shape=(1,), numel=1
+[QUANT-SCALE] layer=109, scale=0.001790, shape=(1,), numel=1
+[QUANT-SCALE] layer=119, scale=0.001062, shape=(1,), numel=1
+[QUANT-SCALE] layer=129, scale=0.001201, shape=(1,), numel=1
+[QUANT-SCALE] layer=139, scale=0.002976, shape=(1,), numel=1
+[QUANT-SCALE] layer=149, scale=0.001093, shape=(1,), numel=1
+[QUANT-SCALE] layer=159, scale=0.001008, shape=(1,), numel=1
+[QUANT-SCALE] layer=169, scale=0.001070, shape=(1,), numel=1
+[QUANT-SCALE] layer=179, scale=0.001116, shape=(1,), numel=1
+[QUANT-SCALE] layer=189, scale=0.027280, shape=(1,), numel=1
+Warmup 1/3 completed
+[QUANT-SCALE] layer=199, scale=0.011098, shape=(1,), numel=1
+[QUANT-SCALE] layer=209, scale=0.005518, shape=(1,), numel=1
+[QUANT-SCALE] layer=219, scale=0.004588, shape=(1,), numel=1
+[QUANT-SCALE] layer=229, scale=0.000938, shape=(1,), numel=1
+[QUANT-SCALE] layer=239, scale=0.000977, shape=(1,), numel=1
+[QUANT-SCALE] layer=249, scale=0.001186, shape=(1,), numel=1
+[QUANT-SCALE] layer=259, scale=0.001008, shape=(1,), numel=1
+[QUANT-SCALE] layer=269, scale=0.001139, shape=(1,), numel=1
+[QUANT-SCALE] layer=279, scale=0.000957, shape=(1,), numel=1
+[QUANT-SCALE] layer=289, scale=0.002697, shape=(1,), numel=1
+[QUANT-SCALE] layer=299, scale=0.001527, shape=(1,), numel=1
+[QUANT-SCALE] layer=309, scale=0.001240, shape=(1,), numel=1
+[QUANT-SCALE] layer=319, scale=0.000961, shape=(1,), numel=1
+[QUANT-SCALE] layer=329, scale=0.002992, shape=(1,), numel=1
+[QUANT-SCALE] layer=339, scale=0.000884, shape=(1,), numel=1
+[QUANT-SCALE] layer=349, scale=0.001054, shape=(1,), numel=1
+[QUANT-SCALE] layer=359, scale=0.000977, shape=(1,), numel=1
+[QUANT-SCALE] layer=369, scale=0.001054, shape=(1,), numel=1
+[QUANT-SCALE] layer=379, scale=0.001604, shape=(1,), numel=1
+[QUANT-SCALE] layer=389, scale=0.027032, shape=(1,), numel=1
+Warmup 2/3 completed
+[QUANT-SCALE] layer=399, scale=0.005301, shape=(1,), numel=1
+[QUANT-SCALE] layer=409, scale=0.002077, shape=(1,), numel=1
+[QUANT-SCALE] layer=419, scale=0.004526, shape=(1,), numel=1
+[QUANT-SCALE] layer=429, scale=0.001101, shape=(1,), numel=1
+[QUANT-SCALE] layer=439, scale=0.000973, shape=(1,), numel=1
+[QUANT-SCALE] layer=449, scale=0.001023, shape=(1,), numel=1
+[QUANT-SCALE] layer=459, scale=0.001240, shape=(1,), numel=1
+[QUANT-SCALE] layer=469, scale=0.000934, shape=(1,), numel=1
+[QUANT-SCALE] layer=479, scale=0.001139, shape=(1,), numel=1
+[QUANT-SCALE] layer=489, scale=0.002682, shape=(1,), numel=1
+[QUANT-SCALE] layer=499, scale=0.001806, shape=(1,), numel=1
+[QUANT-SCALE] layer=509, scale=0.000992, shape=(1,), numel=1
+[QUANT-SCALE] layer=519, scale=0.001178, shape=(1,), numel=1
+[QUANT-SCALE] layer=529, scale=0.002930, shape=(1,), numel=1
+[QUANT-SCALE] layer=539, scale=0.001093, shape=(1,), numel=1
+[QUANT-SCALE] layer=549, scale=0.001085, shape=(1,), numel=1
+[QUANT-SCALE] layer=559, scale=0.000934, shape=(1,), numel=1
+[QUANT-SCALE] layer=569, scale=0.001108, shape=(1,), numel=1
+[QUANT-SCALE] layer=579, scale=0.001682, shape=(1,), numel=1
+Warmup 3/3 completed
+Starting timed prefill: seq_len=65536, batch=1
+[QUANT-SCALE] layer=589, scale=0.011160, shape=(1,), numel=1
+[QUANT-SCALE] layer=599, scale=0.005425, shape=(1,), numel=1
+[QUANT-SCALE] layer=609, scale=0.004588, shape=(1,), numel=1
+[QUANT-SCALE] layer=619, scale=0.001023, shape=(1,), numel=1
+[QUANT-SCALE] layer=629, scale=0.001194, shape=(1,), numel=1
+[QUANT-SCALE] layer=639, scale=0.001054, shape=(1,), numel=1
+[QUANT-SCALE] layer=649, scale=0.000961, shape=(1,), numel=1
+[QUANT-SCALE] layer=659, scale=0.001116, shape=(1,), numel=1
+[QUANT-SCALE] layer=669, scale=0.001085, shape=(1,), numel=1
+[QUANT-SCALE] layer=679, scale=0.002666, shape=(1,), numel=1
+[QUANT-SCALE] layer=689, scale=0.001411, shape=(1,), numel=1
+[QUANT-SCALE] layer=699, scale=0.001550, shape=(1,), numel=1
+[QUANT-SCALE] layer=709, scale=0.001093, shape=(1,), numel=1
+[QUANT-SCALE] layer=719, scale=0.001240, shape=(1,), numel=1
+[QUANT-SCALE] layer=729, scale=0.000837, shape=(1,), numel=1
+[QUANT-SCALE] layer=739, scale=0.001070, shape=(1,), numel=1
+[QUANT-SCALE] layer=749, scale=0.000934, shape=(1,), numel=1
+[QUANT-SCALE] layer=759, scale=0.001155, shape=(1,), numel=1
+[QUANT-SCALE] layer=769, scale=0.001225, shape=(1,), numel=1
+[QUANT-SCALE] layer=779, scale=0.027156, shape=(1,), numel=1
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 269, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 232, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 118, in run_prefill
+[rank0]:     rotated_past = rotate_kv_cache_from_cp_to_tp(
+[rank0]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/ttft_utils.py", line 74, in rotate_kv_cache_from_cp_to_tp
+[rank0]:     dist.all_gather(k_g, k, group=cp_pg)
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 3763, in all_gather
+[rank0]:     work = group.allgather([tensor_list], [tensor])
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 48.38 MiB is free. Process 4128533 has 23.53 GiB memory in use. Of the allocated memory 22.77 GiB is allocated by PyTorch, and 364.82 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W112 06:07:23.562597670 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0112 06:07:25.189000 469578 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 469671 closing signal SIGTERM
+W0112 06:07:25.190000 469578 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 469672 closing signal SIGTERM
+W0112 06:07:25.190000 469578 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 469673 closing signal SIGTERM
+W0112 06:07:25.191000 469578 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 469674 closing signal SIGTERM
+W0112 06:07:25.191000 469578 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 469675 closing signal SIGTERM
+W0112 06:07:25.192000 469578 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 469676 closing signal SIGTERM
+W0112 06:07:25.192000 469578 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 469677 closing signal SIGTERM
+E0112 06:07:40.578000 469578 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 469670) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_quant.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-01-12_06:07:25
+  host      : bf31514e1131
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 469670)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-9845.qdstrm'
+[1/1] [0%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [5%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [6%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [7%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [8%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [5%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [6%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [7%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [8%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [9%                          ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [10%                         ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [11%                         ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [12%                         ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [13%                         ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [14%                         ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======39%                  ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========53%              ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============54%             ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=============58%            ] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/quant_cp8_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep

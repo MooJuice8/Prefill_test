@@ -1,0 +1,29 @@
+cp_size,seq_len,seq_len_label,status
+1,1024,1K,Success
+1,2048,2K,Success
+1,4096,4K,Success
+1,8192,8K,Success
+1,16384,16K,Not Tested
+1,32768,32K,Not Tested
+1,65536,64K,Not Tested
+2,1024,1K,Success
+2,2048,2K,Success
+2,4096,4K,Success
+2,8192,8K,Success
+2,16384,16K,Success
+2,32768,32K,Not Tested
+2,65536,64K,Not Tested
+4,1024,1K,Success
+4,2048,2K,Success
+4,4096,4K,Success
+4,8192,8K,Success
+4,16384,16K,Success
+4,32768,32K,Success
+4,65536,64K,Not Tested
+8,1024,1K,Success
+8,2048,2K,Success
+8,4096,4K,Success
+8,8192,8K,Success
+8,16384,16K,Success
+8,32768,32K,Success
+8,65536,64K,Success

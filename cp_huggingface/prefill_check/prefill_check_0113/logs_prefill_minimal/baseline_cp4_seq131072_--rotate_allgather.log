@@ -1,0 +1,186 @@
+W0112 03:15:15.924000 405624 torch/distributed/run.py:766] 
+W0112 03:15:15.924000 405624 torch/distributed/run.py:766] *****************************************
+W0112 03:15:15.924000 405624 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0112 03:15:15.924000 405624 torch/distributed/run.py:766] *****************************************
+================================================================================
+BASELINE PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 131072
+Batch Size: 1
+CP Size: 4
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.30it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.29it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.81it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.79it/s]
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 217, in <module>
+[rank2]:     main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 192, in main
+[rank2]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank2]:                                      ^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 66, in run_prefill
+[rank2]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank2]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank2]:     return F.linear(input, self.weight, self.bias)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 2 has a total capacity of 23.58 GiB of which 6.00 GiB is free. Process 3929638 has 17.58 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 1016.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 217, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 192, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 66, in run_prefill
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 0 has a total capacity of 23.58 GiB of which 6.22 GiB is free. Process 3929636 has 17.36 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 792.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 217, in <module>
+[rank3]:     main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 192, in main
+[rank3]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank3]:                                      ^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 66, in run_prefill
+[rank3]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank3]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank3]:     return F.linear(input, self.weight, self.bias)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 3 has a total capacity of 23.58 GiB of which 6.00 GiB is free. Process 3929639 has 17.58 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 1016.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 217, in <module>
+[rank1]:     main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 192, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 66, in run_prefill
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank1]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 1 has a total capacity of 23.58 GiB of which 6.00 GiB is free. Process 3929637 has 17.58 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 1016.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W112 03:15:56.684110242 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0112 03:15:57.173000 405624 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 405716 closing signal SIGTERM
+W0112 03:15:57.173000 405624 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 405717 closing signal SIGTERM
+W0112 03:15:57.174000 405624 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 405718 closing signal SIGTERM
+E0112 03:15:57.489000 405624 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 3 (pid: 405719) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_baseline.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-01-12_03:15:57
+  host      : bf31514e1131
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 405719)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-c9c1.qdstrm'
+[1/1] [0%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [0%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [9%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [0%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [5%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [6%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [7%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [8%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [9%                          ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [10%                         ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [11%                         ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [12%                         ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [13%                         ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [14%                         ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=15%                        ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=16%                        ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=17%                        ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [==18%                       ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [==19%                       ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [==20%                       ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [==21%                       ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [===22%                      ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [===23%                      ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [===24%                      ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [====25%                     ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [====26%                     ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [====27%                     ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [====28%                     ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=====29%                    ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=====30%                    ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=====31%                    ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=====32%                    ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [======33%                   ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [======34%                   ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [======35%                   ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=======36%                  ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=======38%                  ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=======39%                  ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [========40%                 ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [========42%                 ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=========43%                ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=========44%                ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=========45%                ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [=========46%                ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [==========47%               ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [==========48%               ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [===========50%              ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [===========51%              ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [===========53%              ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [============55%             ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [============56%             ] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [========================100%] baseline_cp4_seq131072_--rotate_allgather.nsys-rep[1/1] [========================100%] baseline_cp4_seq131072_--rotate_allgather.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/baseline_cp4_seq131072_--rotate_allgather.nsys-rep

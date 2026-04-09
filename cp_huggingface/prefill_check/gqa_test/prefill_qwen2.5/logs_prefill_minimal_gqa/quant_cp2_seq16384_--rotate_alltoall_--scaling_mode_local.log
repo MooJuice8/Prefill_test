@@ -1,0 +1,77 @@
+W0326 01:54:11.591000 1641113 torch/distributed/run.py:766] 
+W0326 01:54:11.591000 1641113 torch/distributed/run.py:766] *****************************************
+W0326 01:54:11.591000 1641113 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0326 01:54:11.591000 1641113 torch/distributed/run.py:766] *****************************************
+================================================================================
+QUANTIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 16384
+Batch Size: 1
+CP Size: 2
+Scaling Mode: LOCAL
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.87it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 86.39it/s]
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Patched alltoall rotater for quant ring (scaling_mode=local)
+✓ Quantization transform ready (scaling_mode=local, rotate=alltoall)
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=174.000000, scale=1.370079
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=1.370079
+[QUANT-VERIFY] layer=0, scale=1.370079, x_range=[-167.000, 174.000], q_range=[-122, 127], sample: x=1.289, q=1, expected_q≈1
+[QUANT-INFO] all-to-all: extracted output_split_sizes=[0, 1]
+[QUANT-HIT] Applying INT8 to KV cache communication (all_to_all_single): shape=(1,), dtype=torch.float32
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.370079, scale=0.010788
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.010788
+[QUANT-VERIFY] layer=0, scale=0.010788, x_range=[1.370, 1.370], q_range=[127, 127], sample: x=1.370, q=127, expected_q≈127
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=0.010788
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=0.010788, q_range=[127, 127], deq_range=[1.370, 1.370], sample: q=127, deq=1.370, expected_deq≈1.370
+[DEQUANT-OP] Using split-based dequantization for all-to-all (split_sizes=[0, 1])
+[DEQUANT-VERIFY] layer=1, scale=1.370079, q_range=[-121, 127], deq_range=[-165.000, 174.000], sample: q=0, deq=0.000, expected_deq≈0.000
+[LOCAL_SCALE] kv_cache: Using rank-local max=85.500000, scale=0.673228
+[QUANT-VERIFY] layer=1, scale=0.673228, x_range=[-45.500, 85.500], q_range=[-68, 127], sample: x=-2.500, q=-4, expected_q≈-4
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.673228, scale=0.005301
+[QUANT-VERIFY] layer=1, scale=0.005301, x_range=[0.673, 0.673], q_range=[127, 127], sample: x=0.673, q=127, expected_q≈127
+[DEQUANT-VERIFY] layer=2, scale=0.005053, q_range=[127, 127], deq_range=[0.642, 0.642], sample: q=127, deq=0.642, expected_deq≈0.642
+[LOCAL_SCALE] kv_cache: Using rank-local max=30.250000, scale=0.238189
+[QUANT-VERIFY] layer=2, scale=0.238189, x_range=[-30.250, 30.000], q_range=[-127, 126], sample: x=-0.162, q=-1, expected_q≈-1
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.238189, scale=0.001876
+[QUANT-VERIFY] layer=2, scale=0.001876, x_range=[0.238, 0.238], q_range=[127, 127], sample: x=0.238, q=127, expected_q≈127
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.107283, 1.370079], avg=0.364567, ratio=12.77x
+[LOCAL_SCALE] ⚠️  High scale variation detected (12.8x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.107283) may have higher quantization error
+[LOCAL_SCALE] ⚠️  6 scales < 0.2 detected (smallest: 0.107283). These tensors have very small values and may lose precision.
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.000845, 0.010788], avg=0.002871, ratio=12.77x
+[LOCAL_SCALE] ⚠️  High scale variation detected (12.8x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.000845) may have higher quantization error
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.000845). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+Warmup 2/3 completed
+Warmup 3/3 completed
+Starting timed prefill: seq_len=16384, batch=1
+Prefill completed in 1801.96 ms
+Prefill-only mode: skipped CP->TP KV rotation and decode
+All metrics (comm load, overlap) will be extracted from NSys profiling
+✓ Unpatched alltoall rotater
+Results saved to results_prefill_minimal_gqa/quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-e924.qdstrm'
+[1/1] [0%                          ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [6%                          ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [9%                          ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [12%                         ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [14%                         ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============55%             ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=============58%            ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=============59%            ] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/quant_cp2_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep

@@ -1,0 +1,498 @@
+W0325 05:13:15.088000 1410482 torch/distributed/run.py:766] 
+W0325 05:13:15.088000 1410482 torch/distributed/run.py:766] *****************************************
+W0325 05:13:15.088000 1410482 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0325 05:13:15.088000 1410482 torch/distributed/run.py:766] *****************************************
+================================================================================
+QUANTIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 2
+Scaling Mode: LOCAL
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 95.43it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 87.28it/s]
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Quantization transform ready (scaling_mode=local, rotate=allgather)
+[GQA-SDPA-PATCH] cp_active=True skip_repeat_kv=True q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-PATCH] enabled q_heads=28 kv_heads=4 comm_keeps_reduced_kv=True expand_before_sdpa=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-HIT] Applying INT8 to KV cache communication (all_gather_tensor): shape=(33554432,), dtype=torch.bfloat16
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=180.000000, scale=1.417323
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=1.417323
+[QUANT-VERIFY] layer=0, scale=1.417323, x_range=[-174.000, 180.000], q_range=[-123, 127], sample: x=1.836, q=1, expected_q≈1
+[QUANT-SCALE] layer=0, scale=1.417323, shape=(33554432,), numel=33554432
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=1.417323
+[QUANT-DEBUG] op=all_gather_tensor applied=True dtype=torch.int8 shape=(33554432,)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-DEBUG] op=all_gather_tensor applied=True dtype=torch.int8 shape=(33554432,)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[DEQUANT-VERIFY] layer=0, scale=1.417323, q_range=[-123, 127], deq_range=[-174.000, 180.000], sample: q=1, deq=1.414, expected_deq≈1.417
+[DEQUANT-VERIFY] layer=1, scale=1.409449, q_range=[-121, 127], deq_range=[-170.000, 179.000], sample: q=1, deq=1.406, expected_deq≈1.409
+[DEQUANT-OP] Using concatenation-based dequantization for all_gather_tensor (assumes chunk i = rank i's data)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[LOCAL_SCALE] kv_cache: Using rank-local max=85.500000, scale=0.673228
+[QUANT-VERIFY] layer=1, scale=0.673228, x_range=[-85.000, 85.500], q_range=[-126, 127], sample: x=-2.375, q=-4, expected_q≈-4
+[QUANT-SCALE] layer=1, scale=0.673228, shape=(33554432,), numel=33554432
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[DEQUANT-VERIFY] layer=2, scale=0.673228, q_range=[-126, 127], deq_range=[-84.500, 85.500], sample: q=-4, deq=-2.688, expected_deq≈-2.693
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[LOCAL_SCALE] kv_cache: Using rank-local max=34.750000, scale=0.273622
+[QUANT-VERIFY] layer=2, scale=0.273622, x_range=[-34.750, 29.875], q_range=[-127, 109], sample: x=-0.469, q=-2, expected_q≈-2
+[QUANT-SCALE] layer=2, scale=0.273622, shape=(33554432,), numel=33554432
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-SCALE] layer=3, scale=0.582677, shape=(33554432,), numel=33554432
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-SCALE] layer=4, scale=0.114173, shape=(33554432,), numel=33554432
+[QUANT-SCALE] ⚠️  First 5 layers using different scales: [1.4173228740692139, 0.6732283234596252, 0.2736220359802246, 0.5826771855354309, 0.11417322605848312]
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.114173, 1.417323], avg=0.374409, ratio=12.41x
+[LOCAL_SCALE] ⚠️  High scale variation detected (12.4x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.114173) may have higher quantization error
+[LOCAL_SCALE] ⚠️  6 scales < 0.2 detected (smallest: 0.114173). These tensors have very small values and may lose precision.
+[QUANT-SCALE] layer=9, scale=0.130906, shape=(33554432,), numel=33554432
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-SCALE] layer=19, scale=0.381890, shape=(33554432,), numel=33554432
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[QUANT-RING-QKV] global_rank=1 cp_rank=1/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0[QUANT-RING-QKV] global_rank=0 cp_rank=0/2 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0 kv_buffer_numel=33554432 seq_dim=2 is_causal=True
+
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=1 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=33554432 key_numel=16777216 value_numel=16777216
+[QUANT-RING-SEND] rank=0 op=all_gather_tensor send_shape=(33554432,) send_numel=33554432 expected_kv_numel=33554432 q=(1, 28, 32768, 128) k=(1, 4, 32768, 128) v=(1, 4, 32768, 128) q_heads=28 kv_heads=4
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 32768, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 32768, 128) k_attn=(1, 28, 16384, 128) v_attn=(1, 28, 16384, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 16384, 128) k_attn=(1, 28, 32768, 128) v_attn=(1, 28, 32768, 128)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_quant_gqa.py", line 18, in <module>
+[rank0]:     quant.main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 232, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 82, in run_prefill
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 0 has a total capacity of 23.58 GiB of which 4.44 GiB is free. Process 4022683 has 19.14 GiB memory in use. Of the allocated memory 16.52 GiB is allocated by PyTorch, and 2.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_quant_gqa.py", line 18, in <module>
+[rank1]:     quant.main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 232, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 82, in run_prefill
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank1]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 1 has a total capacity of 23.58 GiB of which 5.06 GiB is free. Process 4022684 has 18.51 GiB memory in use. Of the allocated memory 16.52 GiB is allocated by PyTorch, and 1.62 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W325 05:13:40.506401212 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+E0325 05:13:41.864000 1410482 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 1410574) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_quant_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-03-25_05:13:41
+  host      : 4b5a0bfcbbb2
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1410575)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-03-25_05:13:41
+  host      : 4b5a0bfcbbb2
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1410574)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-58eb.qdstrm'
+[1/1] [0%                          ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [5%                          ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [7%                          ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [8%                          ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [10%                         ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [12%                         ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [13%                         ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=======39%                  ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/quant_cp2_seq65536_--rotate_allgather_--scaling_mode_local.nsys-rep

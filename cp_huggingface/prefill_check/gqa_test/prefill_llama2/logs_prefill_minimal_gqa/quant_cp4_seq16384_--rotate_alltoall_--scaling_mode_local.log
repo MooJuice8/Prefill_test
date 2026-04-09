@@ -1,0 +1,77 @@
+W0325 18:00:53.416000 1561056 torch/distributed/run.py:766] 
+W0325 18:00:53.416000 1561056 torch/distributed/run.py:766] *****************************************
+W0325 18:00:53.416000 1561056 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0325 18:00:53.416000 1561056 torch/distributed/run.py:766] *****************************************
+================================================================================
+QUANTIZATION PREFILL LATENCY TEST
+================================================================================
+Model: NousResearch/Yarn-Llama-2-7b-128k
+Sequence Length: 16384
+Batch Size: 1
+CP Size: 4
+Scaling Mode: LOCAL
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 54.37it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.84it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 51.85it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 46.15it/s]
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Patched alltoall rotater for quant ring (scaling_mode=local)
+✓ Quantization transform ready (scaling_mode=local, rotate=alltoall)
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=7.500000, scale=0.059055
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.059055
+[QUANT-VERIFY] layer=0, scale=0.059055, x_range=[-7.500, 7.500], q_range=[-127, 127], sample: x=-1.094, q=-19, expected_q≈-19
+[QUANT-INFO] all-to-all: extracted output_split_sizes=[0, 1, 0, 0]
+[QUANT-HIT] Applying INT8 to KV cache communication (all_to_all_single): shape=(1,), dtype=torch.float32
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.059055, scale=0.000465
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.000465
+[QUANT-VERIFY] layer=0, scale=0.000465, x_range=[0.059, 0.059], q_range=[127, 127], sample: x=0.059, q=127, expected_q≈127
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=0.000465
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=0.000465, q_range=[127, 127], deq_range=[0.059, 0.059], sample: q=127, deq=0.059, expected_deq≈0.059
+[DEQUANT-OP] Using split-based dequantization for all-to-all (split_sizes=[0, 1, 0, 0])
+[DEQUANT-VERIFY] layer=1, scale=0.059055, q_range=[-127, 127], deq_range=[-7.500, 7.500], sample: q=-1, deq=-0.059, expected_deq≈-0.059
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.059055, scale=0.000465
+[QUANT-VERIFY] layer=1, scale=0.000465, x_range=[0.059, 0.059], q_range=[127, 127], sample: x=0.059, q=127, expected_q≈127
+[DEQUANT-VERIFY] layer=2, scale=0.000465, q_range=[127, 127], deq_range=[0.059, 0.059], sample: q=127, deq=0.059, expected_deq≈0.059
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.059055, scale=0.000465
+[QUANT-VERIFY] layer=2, scale=0.000465, x_range=[0.059, 0.059], q_range=[127, 127], sample: x=0.059, q=127, expected_q≈127
+[LOCAL_SCALE] kv_cache: Using rank-local max=9.750000, scale=0.076772
+[QUANT-VERIFY] layer=1, scale=0.076772, x_range=[-9.750, 9.750], q_range=[-127, 127], sample: x=-0.719, q=-9, expected_q≈-9
+[LOCAL_SCALE] kv_cache: Using rank-local max=19.750000, scale=0.155512
+[QUANT-VERIFY] layer=2, scale=0.155512, x_range=[-19.250, 19.750], q_range=[-124, 127], sample: x=0.015, q=0, expected_q≈0
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.000465, 0.001418], avg=0.000829, ratio=3.05x
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.000465). These tensors have very small values and may lose precision.
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.059055, 0.263780], avg=0.168799, ratio=4.47x
+[LOCAL_SCALE] ⚠️  8 scales < 0.2 detected (smallest: 0.059055). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+Warmup 2/3 completed
+Warmup 3/3 completed
+Starting timed prefill: seq_len=16384, batch=1
+Prefill completed in 2199.10 ms
+Prefill-only mode: skipped CP->TP KV rotation and decode
+All metrics (comm load, overlap) will be extracted from NSys profiling
+✓ Unpatched alltoall rotater
+Results saved to results_prefill_minimal_gqa/quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-c1c3.qdstrm'
+[1/1] [0%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [5%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [6%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [7%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [8%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [9%                          ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [10%                         ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [11%                         ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [12%                         ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [13%                         ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [14%                         ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======39%                  ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========53%              ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============55%             ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============56%             ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============57%             ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=============59%            ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=============60%            ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==============62%           ] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.nsys-rep

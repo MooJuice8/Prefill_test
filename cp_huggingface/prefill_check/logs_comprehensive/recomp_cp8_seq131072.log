@@ -1,0 +1,884 @@
+W1113 16:27:01.496000 1151026 torch/distributed/run.py:766] 
+W1113 16:27:01.496000 1151026 torch/distributed/run.py:766] *****************************************
+W1113 16:27:01.496000 1151026 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1113 16:27:01.496000 1151026 torch/distributed/run.py:766] *****************************************
+================================================================================
+RECOMPUTATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 131072
+Batch Size: 1
+CP Size: 8
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.18it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.74it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.89it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.18it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.70it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.97it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.93it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 73.12it/s]
+✓ Standalone recomputation ready
+✓ Recomputation transform ready
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=4: local position_ids shape=torch.Size([1, 16384]), size=16384, sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=4: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=2: local position_ids shape=torch.Size([1, 16384]), size=16384, sample=[16384, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=2: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=0: local position_ids shape=torch.Size([1, 16384]), size=16384, sample=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=0: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=3: local position_ids shape=torch.Size([1, 16384]), size=16384, sample=[24576, 24577, 24578, 24579, 24580, 24581, 24582, 24583, 24584, 24585]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=3: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=7: local position_ids shape=torch.Size([1, 16384]), size=16384, sample=[57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=7: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=5: local position_ids shape=torch.Size([1, 16384]), size=16384, sample=[40960, 40961, 40962, 40963, 40964, 40965, 40966, 40967, 40968, 40969]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=5: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=1: local position_ids shape=torch.Size([1, 16384]), size=16384, sample=[8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=1: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=6: local position_ids shape=torch.Size([1, 16384]), size=16384, sample=[49152, 49153, 49154, 49155, 49156, 49157, 49158, 49159, 49160, 49161]
+[DEBUG-RECOMP-EXCHANGE] Layer 0, cp_rank=6: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-EXCHANGE] Layer 0: all_gathered position_ids total_size=131072
+[DEBUG-RECOMP-EXCHANGE] Layer 0: hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6, self._idx=1: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0, self._idx=1: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3, self._idx=1: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7, self._idx=1: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2, self._idx=1: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5, self._idx=1: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1, self._idx=1: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4, self._idx=1: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: extracting chunk [98304:114688]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: extracting chunk [0:16384][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: extracting chunk [49152:65536]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: our_position_ids_shape=(1, 16384), seq_len=16384[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: our_position_ids_shape=(1, 16384), seq_len=16384
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: extracting chunk [114688:131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: extracting chunk [32768:49152]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: extracting chunk [81920:98304]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: extracting chunk [16384:32768]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: extracting chunk [65536:81920]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: final stored_position_ids shape=torch.Size([1, 16384]), sample=[49152, 49153, 49154, 49155, 49156, 49157, 49158, 49159, 49160, 49161]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: final stored_position_ids shape=torch.Size([1, 16384]), sample=[24576, 24577, 24578, 24579, 24580, 24581, 24582, 24583, 24584, 24585]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: final stored_position_ids shape=torch.Size([1, 16384]), sample=[16384, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: hidden_states seq_len=16384, position_ids seq_len=16384
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: final stored_position_ids shape=torch.Size([1, 16384]), sample=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: final stored_position_ids shape=torch.Size([1, 16384]), sample=[57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: final stored_position_ids shape=torch.Size([1, 16384]), sample=[8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: final stored_position_ids shape=torch.Size([1, 16384]), sample=[40960, 40961, 40962, 40963, 40964, 40965, 40966, 40967, 40968, 40969]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: final stored_position_ids shape=torch.Size([1, 16384]), sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4, self._idx=3: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: extracting chunk [65536:81920]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: final stored_position_ids shape=torch.Size([1, 16384]), sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2, self._idx=5: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: extracting chunk [32768:49152]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1, self._idx=3: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: extracting chunk [16384:32768]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0, self._idx=3: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7, self._idx=3: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: final stored_position_ids shape=torch.Size([1, 16384]), sample=[8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: extracting chunk [0:16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: final stored_position_ids shape=torch.Size([1, 16384]), sample=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: extracting chunk [114688:131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7, self._idx=5: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: final stored_position_ids shape=torch.Size([1, 16384]), sample=[57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: extracting chunk [114688:131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6, self._idx=5: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: extracting chunk [98304:114688]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5, self._idx=5: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: extracting chunk [81920:98304]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2, self._idx=3: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: extracting chunk [32768:49152]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: final stored_position_ids shape=torch.Size([1, 16384]), sample=[16384, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5, self._idx=3: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6, self._idx=3: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: extracting chunk [81920:98304]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: extracting chunk [98304:114688]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0, self._idx=5: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3, self._idx=3: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: extracting chunk [0:16384]
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: final stored_position_ids shape=torch.Size([1, 16384]), sample=[40960, 40961, 40962, 40963, 40964, 40965, 40966, 40967, 40968, 40969]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: final stored_position_ids shape=torch.Size([1, 16384]), sample=[49152, 49153, 49154, 49155, 49156, 49157, 49158, 49159, 49160, 49161][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: hidden_states seq_len=16384, position_ids seq_len=16384
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: extracting chunk [49152:65536]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: final stored_position_ids shape=torch.Size([1, 16384]), sample=[24576, 24577, 24578, 24579, 24580, 24581, 24582, 24583, 24584, 24585]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3, self._idx=5: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: extracting chunk [49152:65536]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1, self._idx=5: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4, self._idx=5: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: extracting chunk [16384:32768]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: extracting chunk [65536:81920]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: final stored_position_ids shape=torch.Size([1, 16384]), sample=[16384, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0, self._idx=7: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: extracting chunk [0:16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: final stored_position_ids shape=torch.Size([1, 16384]), sample=[49152, 49153, 49154, 49155, 49156, 49157, 49158, 49159, 49160, 49161]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: final stored_position_ids shape=torch.Size([1, 16384]), sample=[57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4, self._idx=7: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5, self._idx=7: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: final stored_position_ids shape=torch.Size([1, 16384]), sample=[40960, 40961, 40962, 40963, 40964, 40965, 40966, 40967, 40968, 40969]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: extracting chunk [65536:81920]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: extracting chunk [81920:98304]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3, self._idx=7: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: extracting chunk [49152:65536]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: final stored_position_ids shape=torch.Size([1, 16384]), sample=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: final stored_position_ids shape=torch.Size([1, 16384]), sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6, self._idx=7: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: extracting chunk [98304:114688]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2, self._idx=7: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: extracting chunk [32768:49152]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: final stored_position_ids shape=torch.Size([1, 16384]), sample=[24576, 24577, 24578, 24579, 24580, 24581, 24582, 24583, 24584, 24585]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1, self._idx=7: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: extracting chunk [16384:32768]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: final stored_position_ids shape=torch.Size([1, 16384]), sample=[8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7, self._idx=7: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: extracting chunk [114688:131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: final stored_position_ids shape=torch.Size([1, 16384]), sample=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=0: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6, self._idx=9: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: extracting chunk [98304:114688]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: final stored_position_ids shape=torch.Size([1, 16384]), sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=4: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: final stored_position_ids shape=torch.Size([1, 16384]), sample=[24576, 24577, 24578, 24579, 24580, 24581, 24582, 24583, 24584, 24585]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=3: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: final stored_position_ids shape=torch.Size([1, 16384]), sample=[40960, 40961, 40962, 40963, 40964, 40965, 40966, 40967, 40968, 40969]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=5: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2, self._idx=9: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1, self._idx=9: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: extracting chunk [32768:49152]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: extracting chunk [16384:32768]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3, self._idx=9: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: extracting chunk [49152:65536]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: final stored_position_ids shape=torch.Size([1, 16384]), sample=[16384, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=2: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0, self._idx=9: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: extracting chunk [0:16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: final stored_position_ids shape=torch.Size([1, 16384]), sample=[49152, 49153, 49154, 49155, 49156, 49157, 49158, 49159, 49160, 49161]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=6: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: final stored_position_ids shape=torch.Size([1, 16384]), sample=[8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=1: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4, self._idx=9: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: extracting chunk [65536:81920]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7, self._idx=9: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: extracting chunk [114688:131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: final stored_position_ids shape=torch.Size([1, 16384]), sample=[57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=7: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5, self._idx=9: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: extracting chunk [81920:98304]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: final stored_position_ids shape=torch.Size([1, 16384]), sample=[49152, 49153, 49154, 49155, 49156, 49157, 49158, 49159, 49160, 49161]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=6: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4, self._idx=11: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: extracting chunk [65536:81920]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: final stored_position_ids shape=torch.Size([1, 16384]), sample=[16384, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=2: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: final stored_position_ids shape=torch.Size([1, 16384]), sample=[8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=1: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0, self._idx=11: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: extracting chunk [0:16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7, self._idx=11: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: extracting chunk [114688:131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: final stored_position_ids shape=torch.Size([1, 16384]), sample=[24576, 24577, 24578, 24579, 24580, 24581, 24582, 24583, 24584, 24585]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=3: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1, self._idx=11: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: extracting chunk [16384:32768]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: final stored_position_ids shape=torch.Size([1, 16384]), sample=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=0: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6, self._idx=11: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: extracting chunk [98304:114688]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: final stored_position_ids shape=torch.Size([1, 16384]), sample=[57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=7: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5, self._idx=11: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: final stored_position_ids shape=torch.Size([1, 16384]), sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777][DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: extracting chunk [81920:98304]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: our_position_ids_shape=(1, 16384), seq_len=16384
+
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=4: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2, self._idx=11: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: extracting chunk [32768:49152]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: final stored_position_ids shape=torch.Size([1, 16384]), sample=[40960, 40961, 40962, 40963, 40964, 40965, 40966, 40967, 40968, 40969]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=5: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3, self._idx=11: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: extracting chunk [49152:65536]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: final stored_position_ids shape=torch.Size([1, 16384]), sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=4: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2, self._idx=13: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: extracting chunk [32768:49152]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: final stored_position_ids shape=torch.Size([1, 16384]), sample=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=0: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: final stored_position_ids shape=torch.Size([1, 16384]), sample=[57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=7: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6, self._idx=13: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5, self._idx=13: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: extracting chunk [98304:114688]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: extracting chunk [81920:98304]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: final stored_position_ids shape=torch.Size([1, 16384]), sample=[8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=1: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7, self._idx=13: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: extracting chunk [114688:131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: final stored_position_ids shape=torch.Size([1, 16384]), sample=[49152, 49153, 49154, 49155, 49156, 49157, 49158, 49159, 49160, 49161]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=6: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4, self._idx=13: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: extracting chunk [65536:81920]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: final stored_position_ids shape=torch.Size([1, 16384]), sample=[40960, 40961, 40962, 40963, 40964, 40965, 40966, 40967, 40968, 40969]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=5: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3, self._idx=13: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: extracting chunk [49152:65536]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: final stored_position_ids shape=torch.Size([1, 16384]), sample=[16384, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=2: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0, self._idx=13: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: extracting chunk [0:16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: final stored_position_ids shape=torch.Size([1, 16384]), sample=[24576, 24577, 24578, 24579, 24580, 24581, 24582, 24583, 24584, 24585]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=3: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1, self._idx=13: hidden_states chunk sizes=[58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256, 58720256]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6: extracted hidden_states shape=torch.Size([1, 16384, 3584]), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: position_ids sizes=[16384, 16384, 16384, 16384, 16384, 16384, 16384, 16384]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: position_ids shapes=[[1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384], [1, 16384]]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: offsets=[0, 16384, 32768, 49152, 65536, 81920, 98304, 114688, 131072]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: extracting chunk [16384:32768]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: our_position_ids_shape=(1, 16384), seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: final stored_position_ids shape=torch.Size([1, 16384]), sample=[16384, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=7, idx=2: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: final stored_position_ids shape=torch.Size([1, 16384]), sample=[49152, 49153, 49154, 49155, 49156, 49157, 49158, 49159, 49160, 49161]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=3, idx=6: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: final stored_position_ids shape=torch.Size([1, 16384]), sample=[40960, 40961, 40962, 40963, 40964, 40965, 40966, 40967, 40968, 40969]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=2, idx=5: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: final stored_position_ids shape=torch.Size([1, 16384]), sample=[57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=4, idx=7: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: final stored_position_ids shape=torch.Size([1, 16384]), sample=[32768, 32769, 32770, 32771, 32772, 32773, 32774, 32775, 32776, 32777]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=1, idx=4: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: final stored_position_ids shape=torch.Size([1, 16384]), sample=[24576, 24577, 24578, 24579, 24580, 24581, 24582, 24583, 24584, 24585]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=0, idx=3: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: final stored_position_ids shape=torch.Size([1, 16384]), sample=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=5, idx=0: hidden_states seq_len=16384, position_ids seq_len=16384
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: final stored_position_ids shape=torch.Size([1, 16384]), sample=[8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201]
+[DEBUG-RECOMP-NEXT] Layer 0, cp_rank=6, idx=1: hidden_states seq_len=16384, position_ids seq_len=16384
+[RECOMP-STANDALONE] Cleaning up...
+Recomputation cleanup completed
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 177, in <module>
+[rank7]:     main()
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 146, in main
+[rank7]:     elapsed_ms = run_prefill(
+[rank7]:                  ^^^^^^^^^^^^
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 45, in run_prefill
+[rank7]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank7]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank7]:     output = func(self, *args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank7]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank7]:     return F.linear(input, self.weight, self.bias)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 7 has a total capacity of 23.58 GiB of which 4.43 GiB is free. Process 2015223 has 19.14 GiB memory in use. Of the allocated memory 18.32 GiB is allocated by PyTorch, and 441.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 177, in <module>
+[rank4]:     main()
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 146, in main
+[rank4]:     elapsed_ms = run_prefill(
+[rank4]:                  ^^^^^^^^^^^^
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 45, in run_prefill
+[rank4]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank4]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank4]:     return self._call_impl(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank4]:     return forward_call(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank4]:     output = func(self, *args, **kwargs)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank4]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank4]:     return self._call_impl(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank4]:     return forward_call(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank4]:     return F.linear(input, self.weight, self.bias)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 4 has a total capacity of 23.58 GiB of which 4.45 GiB is free. Process 2015220 has 19.13 GiB memory in use. Of the allocated memory 18.32 GiB is allocated by PyTorch, and 441.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 177, in <module>
+[rank2]:     main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 146, in main
+[rank2]:     elapsed_ms = run_prefill(
+[rank2]:                  ^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 45, in run_prefill
+[rank2]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank2]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank2]:     return F.linear(input, self.weight, self.bias)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 2 has a total capacity of 23.58 GiB of which 4.43 GiB is free. Process 2015218 has 19.15 GiB memory in use. Of the allocated memory 18.32 GiB is allocated by PyTorch, and 441.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 177, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 146, in main
+[rank0]:     elapsed_ms = run_prefill(
+[rank0]:                  ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 45, in run_prefill
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 23.58 GiB of which 4.45 GiB is free. Process 2015216 has 19.13 GiB memory in use. Of the allocated memory 18.32 GiB is allocated by PyTorch, and 441.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 177, in <module>
+[rank6]:     main()
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 146, in main
+[rank6]:     elapsed_ms = run_prefill(
+[rank6]:                  ^^^^^^^^^^^^
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 45, in run_prefill
+[rank6]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank6]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank6]:     output = func(self, *args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank6]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank6]:     return F.linear(input, self.weight, self.bias)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 6 has a total capacity of 23.58 GiB of which 4.43 GiB is free. Process 2015222 has 19.15 GiB memory in use. Of the allocated memory 18.32 GiB is allocated by PyTorch, and 441.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 177, in <module>
+[rank5]:     main()
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 146, in main
+[rank5]:     elapsed_ms = run_prefill(
+[rank5]:                  ^^^^^^^^^^^^
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 45, in run_prefill
+[rank5]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank5]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank5]:     output = func(self, *args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank5]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank5]:     return F.linear(input, self.weight, self.bias)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 5 has a total capacity of 23.58 GiB of which 4.43 GiB is free. Process 2015221 has 19.15 GiB memory in use. Of the allocated memory 18.32 GiB is allocated by PyTorch, and 441.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 177, in <module>
+[rank3]:     main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 146, in main
+[rank3]:     elapsed_ms = run_prefill(
+[rank3]:                  ^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 45, in run_prefill
+[rank3]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank3]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank3]:     return F.linear(input, self.weight, self.bias)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 3 has a total capacity of 23.58 GiB of which 4.43 GiB is free. Process 2015219 has 19.14 GiB memory in use. Of the allocated memory 18.32 GiB is allocated by PyTorch, and 441.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 177, in <module>
+[rank1]:     main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 146, in main
+[rank1]:     elapsed_ms = run_prefill(
+[rank1]:                  ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_recomputation.py", line 45, in run_prefill
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank1]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 1 has a total capacity of 23.58 GiB of which 4.43 GiB is free. Process 2015217 has 19.15 GiB memory in use. Of the allocated memory 18.32 GiB is allocated by PyTorch, and 441.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W1113 16:27:35.435737339 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank7]:[W1113 16:27:36.910761881 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank5]:[W1113 16:27:36.935300519 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank2]:[W1113 16:27:36.939544540 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank0]:[W1113 16:27:36.004829554 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank4]:[W1113 16:27:36.332525748 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank3]:[W1113 16:27:36.354760546 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank1]:[W1113 16:27:36.374792023 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+[rank6]:[W1113 16:27:36.479352394 ProcessGroup.cpp:266] Warning: At the time of process termination, there are still 27 unwaited collective calls. Please review your program to ensure that:
+1. c10d_functional.wait_tensor() is invoked on all tensors returned from c10d_functional collective,
+2. c10d_functional.wait_tensor() is invoked on all output tensors of async_op=True torch.distributed collective called under `with allow_inflight_collective_as_graph_input_ctx():`,
+before the output tensors of the collective are used. (function ~WorkRegistry)
+W1113 16:27:37.053000 1151026 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1151118 closing signal SIGTERM
+W1113 16:27:37.053000 1151026 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1151119 closing signal SIGTERM
+W1113 16:27:37.054000 1151026 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1151121 closing signal SIGTERM
+W1113 16:27:37.054000 1151026 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1151122 closing signal SIGTERM
+W1113 16:27:37.055000 1151026 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1151124 closing signal SIGTERM
+E1113 16:27:37.501000 1151026 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 2 (pid: 1151120) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_recomputation.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2025-11-13_16:27:37
+  host      : bf31514e1131
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 1151123)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2025-11-13_16:27:37
+  host      : bf31514e1131
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 1151125)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-11-13_16:27:37
+  host      : bf31514e1131
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1151120)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

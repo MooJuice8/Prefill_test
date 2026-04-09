@@ -1,0 +1,3 @@
+recomp_cp4_seq32786_--rotate_allgather (exit 1)
+recomp_cp4_seq32786_--rotate_alltoall (exit 1)
+recomp_cp4_seq32786_--rotate_allgather (exit 1)

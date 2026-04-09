@@ -1,0 +1,11 @@
+method,comm,file,prefill_duration_ms,total_kernels,unique_kernels,total_kernel_time_ms,total_overlaps,total_overlap_time_ms,overlap_efficiency_pct,kernels_with_overlaps
+baseline,allgather,baseline_cp4_seq16384_--rotate_allgather.sqlite,2040.895429,8916,34,8208.48941,224,65.48127300001916,0.7977262286559879,3
+baseline,alltoall,baseline_cp4_seq16384_--rotate_alltoall.sqlite,2091.615891,9215,34,8805.190789000002,2632,332.06440200002163,3.771234604193442,10
+evict,allgather,evict_cp4_seq16384_--rotate_allgather_--keep_ratio_0.8.sqlite,1640.447915,8940,34,6594.748047,224,57.59108449998784,0.8732871080069003,3
+evict,alltoall,evict_cp4_seq16384_--rotate_alltoall_--keep_ratio_0.8.sqlite,1701.39381,9252,34,7103.480726000001,2632,249.4955294999581,3.5122996615836537,10
+unknown,allgather,hybrid-all-three_cp4_seq16384_--rotate_allgather_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite,1199.840536,22037,44,4259.709142,0,0.0,0.0,0
+unknown,alltoall,hybrid-all-three_cp4_seq16384_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.8_--scaling_mode_local.sqlite,1095.217865,21660,42,4563.645848,2632,280.65682299997263,6.149837922304365,10
+quant,allgather,quant_cp4_seq16384_--rotate_allgather_--scaling_mode_local.sqlite,1567.508018,11249,42,6237.505195,224,108.71417750000134,1.74291121371966,3
+quant,alltoall,quant_cp4_seq16384_--rotate_alltoall_--scaling_mode_local.sqlite,1583.573413,14824,47,6694.727279999999,4983,411.86179649998246,6.152032476817824,17
+recomp,allgather,recomp_cp4_seq16384_--rotate_allgather.sqlite,1596.877592,18885,36,6189.599636999999,0,0.0,0.0,0
+recomp,alltoall,recomp_cp4_seq16384_--rotate_alltoall.sqlite,1647.919806,24578,42,6675.718637,2891,228.7923564999961,3.4272318673216735,10

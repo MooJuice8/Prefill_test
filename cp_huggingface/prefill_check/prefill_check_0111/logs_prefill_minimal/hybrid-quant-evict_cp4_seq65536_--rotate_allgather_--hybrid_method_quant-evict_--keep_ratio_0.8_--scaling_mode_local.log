@@ -1,0 +1,541 @@
+W0112 03:00:11.165000 400942 torch/distributed/run.py:766] 
+W0112 03:00:11.165000 400942 torch/distributed/run.py:766] *****************************************
+W0112 03:00:11.165000 400942 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0112 03:00:11.165000 400942 torch/distributed/run.py:766] *****************************************
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 4
+Hybrid Method: QUANT-EVICT
+Keep Ratio: 0.8
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.59it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.42it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.60it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.20it/s]
+Setting up quant-evict hybrid transform...
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ quant-evict transform ready
+[QUANT-HIT] Applying INT8 to KV cache communication (all_gather_tensor): shape=(93958144,), dtype=torch.bfloat16
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=180.000000, scale=1.417323
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=1.417323
+[QUANT-VERIFY] layer=0, scale=1.417323, x_range=[-174.000, 180.000], q_range=[-123, 127], sample: x=1.594, q=1, expected_q≈1
+[QUANT-SCALE] layer=0, scale=1.417323, shape=(93958144,), numel=93958144
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=1.417323
+[QUANT-DEBUG] op=all_gather_tensor applied=True dtype=torch.int8 shape=(93958144,)
+[QUANT-DEBUG] op=all_gather_tensor applied=True dtype=torch.int8 shape=(93958144,)
+[QUANT-DEBUG] op=all_gather_tensor applied=True dtype=torch.int8 shape=(93958144,)
+[QUANT-DEBUG] op=all_gather_tensor applied=True dtype=torch.int8 shape=(93958144,)
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=1.417323, q_range=[-123, 127], deq_range=[-174.000, 180.000], sample: q=1, deq=1.414, expected_deq≈1.417
+[DEQUANT-VERIFY] layer=1, scale=1.409449, q_range=[-123, 127], deq_range=[-173.000, 179.000], sample: q=-1, deq=-1.406, expected_deq≈-1.409
+[DEQUANT-VERIFY] layer=2, scale=1.409449, q_range=[-122, 127], deq_range=[-172.000, 179.000], sample: q=0, deq=0.000, expected_deq≈0.000
+[DEQUANT-OP] Using concatenation-based dequantization for all_gather_tensor (assumes chunk i = rank i's data)
+[LOCAL_SCALE] kv_cache: Using rank-local max=87.000000, scale=0.685039
+[QUANT-VERIFY] layer=1, scale=0.685039, x_range=[-85.000, 87.000], q_range=[-124, 127], sample: x=-2.375, q=-3, expected_q≈-3
+[QUANT-SCALE] layer=1, scale=0.685039, shape=(93958144,), numel=93958144
+[LOCAL_SCALE] kv_cache: Using rank-local max=34.500000, scale=0.271654
+[QUANT-VERIFY] layer=2, scale=0.271654, x_range=[-34.500, 29.625], q_range=[-127, 109], sample: x=-0.025, q=0, expected_q≈0
+[QUANT-SCALE] layer=2, scale=0.271654, shape=(93958144,), numel=93958144
+[QUANT-SCALE] layer=3, scale=0.586614, shape=(93958144,), numel=93958144
+[QUANT-SCALE] layer=4, scale=0.114665, shape=(93958144,), numel=93958144
+[QUANT-SCALE] ⚠️  First 5 layers using different scales: [1.4173228740692139, 0.6850393414497375, 0.27165353298187256, 0.586614191532135, 0.11466535180807114]
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.114665, 1.417323], avg=0.373967, ratio=12.36x
+[LOCAL_SCALE] ⚠️  High scale variation detected (12.4x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.114665) may have higher quantization error
+[LOCAL_SCALE] ⚠️  6 scales < 0.2 detected (smallest: 0.114665). These tensors have very small values and may lose precision.
+[QUANT-SCALE] layer=9, scale=0.128937, shape=(93958144,), numel=93958144
+[QUANT-SCALE] layer=19, scale=0.381890, shape=(93958144,), numel=93958144
+[DEQUANT-WARN] Chunk-based dequantization failed: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 154.38 MiB is free. Process 3912429 has 23.42 GiB memory in use. Of the allocated memory 21.77 GiB is allocated by PyTorch, and 1.27 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Using single scale fallback.
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 622, in _dequantize_with_per_rank_scales
+[rank2]:     result[offset:offset + c.shape[0]] = self._dequantize_int8(c, s_t, orig_dtype)
+[rank2]:                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 344, in _dequantize_int8
+[rank2]:     dequantized = q.to(dtype=out_dtype) * s
+[rank2]:                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 2 has a total capacity of 23.58 GiB of which 42.38 MiB is free. Process 3912431 has 23.53 GiB memory in use. Of the allocated memory 21.77 GiB is allocated by PyTorch, and 1.38 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank2]: During handling of the above exception, another exception occurred:
+
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 455, in <module>
+[rank2]:     main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 405, in main
+[rank2]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank2]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 140, in run_prefill_hybrid
+[rank2]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank2]:     outputs: BaseModelOutputWithPast = self.model(
+[rank2]:                                        ^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank2]:     layer_outputs = decoder_layer(
+[rank2]:                     ^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank2]:     return super().__call__(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 236, in forward
+[rank2]:     hidden_states, self_attn_weights = self.self_attn(
+[rank2]:                                        ^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 170, in forward
+[rank2]:     attn_output, attn_weights = attention_interface(
+[rank2]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/sdpa_attention.py", line 66, in sdpa_attention_forward
+[rank2]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank2]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank2]:     output = target_fn(*args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank2]:     return disable_fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank2]:     return DTensor._op_dispatcher.dispatch(
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank2]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank2]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank2]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank2]:     return _templated_ring_attention(
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 463, in _templated_ring_attention
+[rank2]:     next_kv = rotater.next_buffer()
+[rank2]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 314, in next_buffer
+[rank2]:     self._aggregated_buffer = _maybe_wait(self._aggregated_buffer)
+[rank2]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 81, in _maybe_wait
+[rank2]:     return tensor.wait()
+[rank2]:            ^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 653, in wait_with_dequant
+[rank2]:     return _dequantize_with_per_rank_scales(raw, scale, pg)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 640, in _dequantize_with_per_rank_scales
+[rank2]:     return self._dequantize_int8(gathered_int8, my_scale_tensor, orig_dtype)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 344, in _dequantize_int8
+[rank2]:     dequantized = q.to(dtype=out_dtype) * s
+[rank2]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 718.00 MiB. GPU 2 has a total capacity of 23.58 GiB of which 42.38 MiB is free. Process 3912431 has 23.53 GiB memory in use. Of the allocated memory 21.60 GiB is allocated by PyTorch, and 1.56 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 622, in _dequantize_with_per_rank_scales
+[rank0]:     result[offset:offset + c.shape[0]] = self._dequantize_int8(c, s_t, orig_dtype)
+[rank0]:                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 344, in _dequantize_int8
+[rank0]:     dequantized = q.to(dtype=out_dtype) * s
+[rank0]:                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 154.38 MiB is free. Process 3912429 has 23.42 GiB memory in use. Of the allocated memory 21.77 GiB is allocated by PyTorch, and 1.27 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 455, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 405, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank0]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 140, in run_prefill_hybrid
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank0]:     outputs: BaseModelOutputWithPast = self.model(
+[rank0]:                                        ^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank0]:     layer_outputs = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 236, in forward
+[rank0]:     hidden_states, self_attn_weights = self.self_attn(
+[rank0]:                                        ^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 170, in forward
+[rank0]:     attn_output, attn_weights = attention_interface(
+[rank0]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/sdpa_attention.py", line 66, in sdpa_attention_forward
+[rank0]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank0]:     output = target_fn(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank0]:     return DTensor._op_dispatcher.dispatch(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank0]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank0]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank0]:     return _templated_ring_attention(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 463, in _templated_ring_attention
+[rank0]:     next_kv = rotater.next_buffer()
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 314, in next_buffer
+[rank0]:     self._aggregated_buffer = _maybe_wait(self._aggregated_buffer)
+[rank0]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 81, in _maybe_wait
+[rank0]:     return tensor.wait()
+[rank0]:            ^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 653, in wait_with_dequant
+[rank0]:     return _dequantize_with_per_rank_scales(raw, scale, pg)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 640, in _dequantize_with_per_rank_scales
+[rank0]:     return self._dequantize_int8(gathered_int8, my_scale_tensor, orig_dtype)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 344, in _dequantize_int8
+[rank0]:     dequantized = q.to(dtype=out_dtype) * s
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 718.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 154.38 MiB is free. Process 3912429 has 23.42 GiB memory in use. Of the allocated memory 21.60 GiB is allocated by PyTorch, and 1.45 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 622, in _dequantize_with_per_rank_scales
+[rank3]:     result[offset:offset + c.shape[0]] = self._dequantize_int8(c, s_t, orig_dtype)
+[rank3]:                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 344, in _dequantize_int8
+[rank3]:     dequantized = q.to(dtype=out_dtype) * s
+[rank3]:                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 3 has a total capacity of 23.58 GiB of which 42.38 MiB is free. Process 3912432 has 23.53 GiB memory in use. Of the allocated memory 21.77 GiB is allocated by PyTorch, and 1.38 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank3]: During handling of the above exception, another exception occurred:
+
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 455, in <module>
+[rank3]:     main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 405, in main
+[rank3]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank3]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 140, in run_prefill_hybrid
+[rank3]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank3]:     outputs: BaseModelOutputWithPast = self.model(
+[rank3]:                                        ^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank3]:     layer_outputs = decoder_layer(
+[rank3]:                     ^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank3]:     return super().__call__(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 236, in forward
+[rank3]:     hidden_states, self_attn_weights = self.self_attn(
+[rank3]:                                        ^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 170, in forward
+[rank3]:     attn_output, attn_weights = attention_interface(
+[rank3]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/sdpa_attention.py", line 66, in sdpa_attention_forward
+[rank3]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank3]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank3]:     output = target_fn(*args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank3]:     return disable_fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank3]:     return DTensor._op_dispatcher.dispatch(
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank3]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank3]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank3]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank3]:     return _templated_ring_attention(
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 463, in _templated_ring_attention
+[rank3]:     next_kv = rotater.next_buffer()
+[rank3]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 314, in next_buffer
+[rank3]:     self._aggregated_buffer = _maybe_wait(self._aggregated_buffer)
+[rank3]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 81, in _maybe_wait
+[rank3]:     return tensor.wait()
+[rank3]:            ^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 653, in wait_with_dequant
+[rank3]:     return _dequantize_with_per_rank_scales(raw, scale, pg)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 640, in _dequantize_with_per_rank_scales
+[rank3]:     return self._dequantize_int8(gathered_int8, my_scale_tensor, orig_dtype)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 344, in _dequantize_int8
+[rank3]:     dequantized = q.to(dtype=out_dtype) * s
+[rank3]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 718.00 MiB. GPU 3 has a total capacity of 23.58 GiB of which 42.38 MiB is free. Process 3912432 has 23.53 GiB memory in use. Of the allocated memory 21.60 GiB is allocated by PyTorch, and 1.56 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 622, in _dequantize_with_per_rank_scales
+[rank1]:     result[offset:offset + c.shape[0]] = self._dequantize_int8(c, s_t, orig_dtype)
+[rank1]:                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 344, in _dequantize_int8
+[rank1]:     dequantized = q.to(dtype=out_dtype) * s
+[rank1]:                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 42.38 MiB is free. Process 3912430 has 23.53 GiB memory in use. Of the allocated memory 21.77 GiB is allocated by PyTorch, and 1.38 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank1]: During handling of the above exception, another exception occurred:
+
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 455, in <module>
+[rank1]:     main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 405, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill_hybrid(
+[rank1]:                                      ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_hybrid.py", line 140, in run_prefill_hybrid
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank1]:     outputs: BaseModelOutputWithPast = self.model(
+[rank1]:                                        ^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank1]:     return super().__call__(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 236, in forward
+[rank1]:     hidden_states, self_attn_weights = self.self_attn(
+[rank1]:                                        ^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 170, in forward
+[rank1]:     attn_output, attn_weights = attention_interface(
+[rank1]:                                 ^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/sdpa_attention.py", line 66, in sdpa_attention_forward
+[rank1]:     attn_output = torch.nn.functional.scaled_dot_product_attention(
+[rank1]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 895, in inner_fn
+[rank1]:     output = target_fn(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 51, in inner
+[rank1]:     return disable_fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_api.py", line 344, in __torch_dispatch__
+[rank1]:     return DTensor._op_dispatcher.dispatch(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/_dispatch.py", line 164, in dispatch
+[rank1]:     return self._custom_op_handlers[op_call](op_call, args, kwargs)  # type: ignore[operator]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 537, in _sdpa_handler
+[rank1]:     local_results = _scaled_dot_product_ring_flash_attention(
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 201, in _scaled_dot_product_ring_flash_attention
+[rank1]:     return _templated_ring_attention(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 463, in _templated_ring_attention
+[rank1]:     next_kv = rotater.next_buffer()
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 314, in next_buffer
+[rank1]:     self._aggregated_buffer = _maybe_wait(self._aggregated_buffer)
+[rank1]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/tensor/experimental/_attention.py", line 81, in _maybe_wait
+[rank1]:     return tensor.wait()
+[rank1]:            ^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 653, in wait_with_dequant
+[rank1]:     return _dequantize_with_per_rank_scales(raw, scale, pg)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 640, in _dequantize_with_per_rank_scales
+[rank1]:     return self._dequantize_int8(gathered_int8, my_scale_tensor, orig_dtype)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/llm_cp_yh/llm_cp/utils/quant_dual.py", line 344, in _dequantize_int8
+[rank1]:     dequantized = q.to(dtype=out_dtype) * s
+[rank1]:                   ^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 718.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 42.38 MiB is free. Process 3912430 has 23.53 GiB memory in use. Of the allocated memory 21.60 GiB is allocated by PyTorch, and 1.56 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W112 03:00:30.719297753 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0112 03:00:31.592000 400942 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 401035 closing signal SIGTERM
+W0112 03:00:31.593000 400942 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 401036 closing signal SIGTERM
+E0112 03:00:31.625000 400942 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 401034) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_hybrid.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-01-12_03:00:31
+  host      : bf31514e1131
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 401037)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-01-12_03:00:31
+  host      : bf31514e1131
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 401034)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-fbfd.qdstrm'
+[1/1] [0%                          ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [5%                          ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [6%                          ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [7%                          ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [9%                          ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [10%                         ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [11%                         ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [13%                         ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [14%                         ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/hybrid-quant-evict_cp4_seq65536_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local.nsys-rep

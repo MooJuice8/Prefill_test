@@ -1,0 +1,130 @@
+W0325 20:22:29.942000 1610658 torch/distributed/run.py:766] 
+W0325 20:22:29.942000 1610658 torch/distributed/run.py:766] *****************************************
+W0325 20:22:29.942000 1610658 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0325 20:22:29.942000 1610658 torch/distributed/run.py:766] *****************************************
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 50.57it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 53.13it/s]
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: NousResearch/Yarn-Llama-2-7b-128k
+Sequence Length: 32768
+Batch Size: 1
+CP Size: 8
+Hybrid Method: QUANT-RECOMP
+Keep Ratio: 0.8
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 51.84it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'finetuned'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 49.71it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 51.01it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.45it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 50.37it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 50.02it/s]
+Setting up quant-recomp hybrid transform...
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[CP-TP-DETECT] Inferred CP=4, TP=2 from world_size=8
+[CP-TP-DETECT] Inferred CP=4, TP=2 from world_size=8
+✓ Quantized recomputation ready (quant-recomp mode)
+✓ quant-recomp transform ready
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=4.937500, scale=0.038878
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.038878
+[QUANT-VERIFY] layer=0, scale=0.038878, x_range=[-3.062, 4.938], q_range=[-79, 127], sample: x=0.002, q=0, expected_q≈0
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[DEQUANT-VERIFY] layer=0, scale=0.038878, q_range=[-79, 127], deq_range=[-3.062, 4.938], sample: q=0, deq=0.000, expected_deq≈0.000
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Using rank-local max=4.937500, scale=0.038878
+[QUANT-VERIFY] layer=1, scale=0.038878, x_range=[-3.062, 4.938], q_range=[-79, 127], sample: x=0.002, q=0, expected_q≈0
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[DEQUANT-VERIFY] layer=1, scale=0.038878, q_range=[-79, 127], deq_range=[-3.062, 4.938], sample: q=0, deq=0.000, expected_deq≈0.000
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Using rank-local max=4.937500, scale=0.038878
+[QUANT-VERIFY] layer=2, scale=0.038878, x_range=[-3.062, 4.938], q_range=[-79, 127], sample: x=0.002, q=0, expected_q≈0
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[DEQUANT-VERIFY] layer=2, scale=0.038878, q_range=[-79, 127], deq_range=[-3.062, 4.938], sample: q=0, deq=0.000, expected_deq≈0.000
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.038878, 0.074311], avg=0.049508, ratio=1.91x
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.038878). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 2/3 completed
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 3/3 completed
+Starting timed prefill: seq_len=32768, batch=1
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.038878
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Prefill completed in 3789.77 ms
+Prefill-only mode: skipped CP->TP KV rotation and decode
+All metrics (comm load, overlap) will be extracted from NSys profiling
+[QUANT-RECOMP] Cleaning up...
+[CLEANUP] Cleaned up quant-recomp transform
+Results saved to results_prefill_minimal_gqa/hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-0fe4.qdstrm'
+[1/1] [0%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [5%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [6%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [7%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [8%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [9%                          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [10%                         ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [11%                         ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [12%                         ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [13%                         ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [14%                         ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=======39%                  ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===========53%              ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [============54%             ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [============55%             ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [============56%             ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [============57%             ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=============58%            ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [=============59%            ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [===============66%          ] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/hybrid-quant-recomp_cp8_seq32768_--rotate_alltoall_--hybrid_method_quant-recomp_--scaling_mode_local.nsys-rep

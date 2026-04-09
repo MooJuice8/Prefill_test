@@ -1,0 +1,1177 @@
+W0324 08:53:34.388000 1372960 torch/distributed/run.py:766] 
+W0324 08:53:34.388000 1372960 torch/distributed/run.py:766] *****************************************
+W0324 08:53:34.388000 1372960 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0324 08:53:34.388000 1372960 torch/distributed/run.py:766] *****************************************
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 4096
+Batch Size: 1
+CP Size: 2
+Hybrid Method: EVICT-RECOMP
+Keep Ratio: 0.8
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 99.92it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 87.75it/s]
+Setting up evict-recomp hybrid transform...
+[GQA-DEBUG][config] num_heads=28 num_kv_heads=4 gqa_active=True
+[CP-TP-DETECT] Using conservative estimate: CP=1, TP=2
+[CP-TP-DETECT] Using conservative estimate: CP=1, TP=2
+✓ Standalone recomputation ready
+✓ evict-recomp transform ready
+[GQA-SDPA-PATCH] cp_active=True skip_repeat_kv=True q_heads=28 kv_heads=4
+[GQA-CP-PATCH] enabled q_heads=28 kv_heads=4 comm_keeps_reduced_kv=True expand_before_sdpa=True
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=0 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int64 shape=(1640,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int64 shape=(1640,)
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=0 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int64 shape=(1640,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int64 shape=(1640,)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=1 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=1 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=2 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=2 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=3 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=3 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=4 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=4 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=5 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=5 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=6 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=6 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=7 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=7 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=8 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=8 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=9 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=9 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=10 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=10 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=11 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=11 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=12 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=12 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=13 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=13 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=14 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=14 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=15 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=15 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=16 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=16 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=17 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=17 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0[RING-SEND-ALLTOALL] layer=18 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=18 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=19 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=19 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=20 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=20 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=21 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=21 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=22 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=22 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=23 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=23 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=24 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=24 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=25 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=25 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=26 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=26 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=27 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=27 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+Warmup 1/3 completed
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=0 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=0 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=1 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=1 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=2 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=2 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=3 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=3 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=4 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=4 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=5 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=5 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=6 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=6 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=7 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=7 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=8 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=8 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=9 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=9 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[RING-SEND-ALLTOALL] layer=10 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=10 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=11 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=11 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=12 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=12 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=13 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=13 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=14 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=14 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=15 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=15 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=16 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=16 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=17 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=17 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=18 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=18 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=19 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=19 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=20 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=20 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=21 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=21 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=22 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=22 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=23 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=23 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=24 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=24 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=25 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=25 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=26 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=26 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=27 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=27 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+Warmup 2/3 completed
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=0 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=0 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=1 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=1 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=2 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=2 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=3 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=3 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=4 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=4 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=5 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=5 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=6 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=6 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=7 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=7 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=8 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=8 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=9 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=9 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=10 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=10 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=11 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=11 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=12 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=12 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=13 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=13 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=14 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=14 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=15 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=15 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=16 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=16 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=17 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=17 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=18 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=18 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=19 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=19 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=20 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=20 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=21 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=21 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=22 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=22 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=23 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=23 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=24 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=24 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=25 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=25 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=26 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=26 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=27 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=27 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+Warmup 3/3 completed
+Input truncated: 4096 -> 3277 tokens (A=128, W=3149)
+Starting timed prefill: seq_len=3280, batch=1
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=0 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=0 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=1 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[RING-SEND-ALLTOALL] layer=1 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=2 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=2 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=3 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=3 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=4 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=4 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=5 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=5 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=6 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=6 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=7 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=7 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=8 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=8 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=9 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=9 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=10 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=10 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=11 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=11 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=12 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=12 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=13 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=13 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=14 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=14 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=15 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=15 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=16 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=16 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=17 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=17 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=18 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=18 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=19 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=19 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=20 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=20 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=21 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=21 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=22 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=22 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=23 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=23 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=24 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[RING-SEND-ALLTOALL] layer=24 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=25 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=25 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=26 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=26 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-QKV] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=0 cp_rank=0/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=27 rank=0 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-QKV] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k=(1, 4, 1640, 128) v=(1, 4, 1640, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/2 iter=0 send_numel=1679360 key_numel=839680 value_numel=839680
+[RING-SEND-ALLTOALL] layer=27 rank=1 send_shape=(1679360,) send_numel=1679360 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=0 q=(1, 28, 1640, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=0 cp_rank=0/2 iter=1 q=(1, 28, 820, 128) k_attn=(1, 28, 1640, 128) v_attn=(1, 28, 1640, 128)
+[GQA-CP-ATTN] global_rank=1 cp_rank=1/2 iter=1 q=(1, 28, 1640, 128) k_attn=(1, 28, 820, 128) v_attn=(1, 28, 820, 128)
+Prefill completed in 466.07 ms
+First token (decode) in 77.57 ms
+TTFT (prefill+first token) 688.76 ms
+Input reduction: 19.9%
+All metrics (comm load, overlap) will be extracted from NSys profiling
+[RECOMP-STANDALONE] Cleaning up...
+[CLEANUP] Cleaned up evict-recomp transform
+Results saved to results_prefill_minimal_gqa/hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-d2b1.qdstrm'
+[1/1] [0%                          ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [0%                          ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [0%                          ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [0%                          ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [5%                          ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [7%                          ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [9%                          ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [11%                         ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [13%                         ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [14%                         ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [=16%                        ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [==18%                       ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [==20%                       ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [===22%                      ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [===23%                      ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [====25%                     ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [====27%                     ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [=====30%                    ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [=====32%                    ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [======34%                   ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [=======37%                  ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [=======39%                  ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [========41%                 ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [========42%                 ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [=========44%                ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [=========46%                ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [==========48%               ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [===========51%              ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [============54%             ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [============55%             ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [============56%             ] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [========================100%] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep[1/1] [========================100%] hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/hybrid-evict-recomp_cp2_seq4096_--rotate_alltoall_--hybrid_method_evict-recomp_--keep_ratio_0.8.nsys-rep

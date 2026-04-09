@@ -1,0 +1,125 @@
+W0326 04:19:23.130000 1706059 torch/distributed/run.py:766] 
+W0326 04:19:23.130000 1706059 torch/distributed/run.py:766] *****************************************
+W0326 04:19:23.130000 1706059 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0326 04:19:23.130000 1706059 torch/distributed/run.py:766] *****************************************
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.69it/s]
+================================================================================
+HYBRID OPTIMIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 8192
+Batch Size: 1
+CP Size: 8
+Hybrid Method: ALL-THREE
+Keep Ratio: 0.7
+Scaling Mode: LOCAL
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.78it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.88it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.09it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.45it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.29it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 83.78it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.93it/s]
+Setting up all-three hybrid transform...
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[CP-TP-DETECT] Inferred CP=4, TP=2 from world_size=8
+[CP-TP-DETECT] Inferred CP=4, TP=2 from world_size=8
+✓ Quantized recomputation ready (quant-recomp mode)
+✓ All three optimizations ready (evict + quant + recomp mode)
+✓ all-three transform ready
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=21.875000, scale=0.172244
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.172244
+[QUANT-VERIFY] layer=0, scale=0.172244, x_range=[-5.000, 21.875], q_range=[-29, 127], sample: x=0.193, q=1, expected_q≈1
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[DEQUANT-VERIFY] layer=0, scale=0.172244, q_range=[-29, 127], deq_range=[-5.000, 21.875], sample: q=0, deq=0.000, expected_deq≈0.000
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Using rank-local max=21.875000, scale=0.172244
+[QUANT-VERIFY] layer=1, scale=0.172244, x_range=[-5.000, 21.875], q_range=[-29, 127], sample: x=0.193, q=1, expected_q≈1
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[DEQUANT-VERIFY] layer=1, scale=0.172244, q_range=[-29, 127], deq_range=[-5.000, 21.875], sample: q=1, deq=0.172, expected_deq≈0.172
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Using rank-local max=21.875000, scale=0.172244
+[QUANT-VERIFY] layer=2, scale=0.172244, x_range=[-5.000, 21.875], q_range=[-29, 127], sample: x=0.193, q=1, expected_q≈1
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[DEQUANT-VERIFY] layer=2, scale=0.172244, q_range=[-29, 127], deq_range=[-5.000, 21.875], sample: q=3, deq=0.516, expected_deq≈0.517
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.172244, 0.240157], avg=0.192618, ratio=1.39x
+[LOCAL_SCALE] ⚠️  7 scales < 0.2 detected (smallest: 0.172244). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 2/3 completed
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Warmup 3/3 completed
+Input truncated: 8192 -> 5734 tokens (A=128, W=5606)
+Starting timed prefill: seq_len=5744, batch=1
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+[QUANT-RECOMP-ALLTOALL] Layer 0: Quantized hidden_states, scale=0.172244
+[ROPE-FOUND] Using rotary_emb from model_backbone
+Prefill completed in 1015.33 ms
+Prefill-only mode: skipped CP->TP KV rotation and decode
+Input reduction: 29.9%
+All metrics (comm load, overlap) will be extracted from NSys profiling
+[QUANT-RECOMP] Cleaning up...
+[CLEANUP] Cleaned up all-three transform
+Results saved to results_prefill_minimal_gqa/hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-e9f7.qdstrm'
+[1/1] [0%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [0%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [5%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [6%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [7%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [8%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [9%                          ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [10%                         ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [11%                         ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [12%                         ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [13%                         ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [14%                         ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=======39%                  ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [===========53%              ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [============54%             ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [============55%             ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [============56%             ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [============57%             ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=============58%            ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=============59%            ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [=============60%            ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [==============61%           ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [================69%         ] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep[1/1] [========================100%] hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/hybrid-all-three_cp8_seq8192_--rotate_alltoall_--hybrid_method_all-three_--keep_ratio_0.7_--scaling_mode_local.nsys-rep

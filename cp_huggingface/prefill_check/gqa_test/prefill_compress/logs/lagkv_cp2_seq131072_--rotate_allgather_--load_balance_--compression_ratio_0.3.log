@@ -1,0 +1,180 @@
+W0409 01:49:01.702000 2200013 torch/distributed/run.py:766] 
+W0409 01:49:01.702000 2200013 torch/distributed/run.py:766] *****************************************
+W0409 01:49:01.702000 2200013 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0409 01:49:01.702000 2200013 torch/distributed/run.py:766] *****************************************
+================================================================================
+LAGKVPRESS CP PREFILL LATENCY TEST
+================================================================================
+Model             : Qwen/Qwen2.5-7B-Instruct
+Seq length        : 131072
+Batch size        : 1
+CP size           : 2
+Scorer            : lagkv
+Compression ratio : 0.300  (keep 70%)
+  n_sink          : 64
+  lag_size        : 128
+Load balance      : ON
+Rotate method     : allgather
+Warmup            : 3
+Prefill only      : ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 94.02it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 84.34it/s]
+[KV-PRESS] LagKVPress enabled: compression_ratio=0.3000, n_sink=64, lag_size=128, preserve_lb_chunks=True
+✓ LagKVPress CP ring eviction ready
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_lagkv_press_gqa.py", line 25, in <module>
+[rank1]:     press.main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 268, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 81, in run_prefill
+[rank1]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank1]:     outputs: BaseModelOutputWithPast = self.model(
+[rank1]:                                        ^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank1]:     return super().__call__(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank1]:     hidden_states = self.mlp(hidden_states)
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank1]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank1]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.31 GiB. GPU 1 has a total capacity of 23.58 GiB of which 1.54 GiB is free. Process 1104074 has 22.04 GiB memory in use. Of the allocated memory 20.33 GiB is allocated by PyTorch, and 1.33 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_lagkv_press_gqa.py", line 25, in <module>
+[rank0]:     press.main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 268, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 81, in run_prefill
+[rank0]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank0]:     outputs: BaseModelOutputWithPast = self.model(
+[rank0]:                                        ^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank0]:     layer_outputs = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank0]:     hidden_states = self.mlp(hidden_states)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank0]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank0]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.31 GiB. GPU 0 has a total capacity of 23.58 GiB of which 1.54 GiB is free. Process 1104073 has 22.04 GiB memory in use. Of the allocated memory 20.33 GiB is allocated by PyTorch, and 1.33 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W409 01:49:15.142871355 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+E0409 01:49:16.451000 2200013 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 2200113) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_lagkv_press_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-04-09_01:49:16
+  host      : 4b5a0bfcbbb2
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 2200114)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-04-09_01:49:16
+  host      : 4b5a0bfcbbb2
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 2200113)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-b7a3.qdstrm'
+[1/1] [0%                          ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [0%                          ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [0%                          ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [6%                          ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [8%                          ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [10%                         ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [12%                         ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [14%                         ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [=16%                        ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [==18%                       ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [==20%                       ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [===22%                      ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [===24%                      ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [====26%                     ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [====28%                     ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [=====31%                    ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [======33%                   ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [======35%                   ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [=======37%                  ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [=======39%                  ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [========41%                 ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [=========43%                ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [=========45%                ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [==========47%               ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [==========49%               ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [===========51%              ] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [========================100%] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep[1/1] [========================100%] lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_compress/nsys_profiles/lagkv_cp2_seq131072_--rotate_allgather_--load_balance_--compression_ratio_0.3.nsys-rep

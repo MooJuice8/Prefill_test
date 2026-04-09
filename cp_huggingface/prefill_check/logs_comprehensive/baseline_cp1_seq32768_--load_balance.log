@@ -1,0 +1,85 @@
+================================================================================
+BASELINE PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 32768
+Batch Size: 1
+CP Size: 1
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.43it/s]
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 141, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 120, in main
+[rank0]:     elapsed_ms = run_prefill(args.seq_len, args.batch, model, device, cp_mesh, sdpa_backend, args.warmup)
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_baseline.py", line 31, in run_prefill
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 0 has a total capacity of 23.58 GiB of which 5.82 GiB is free. Process 1694505 has 17.75 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 1.27 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W1113 11:43:16.298631239 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+E1113 11:43:17.383000 1054953 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 1055045) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_baseline.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-11-13_11:43:17
+  host      : bf31514e1131
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1055045)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-32b6.qdstrm'
+[1/2] [0%                          ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [0%                          ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [0%                          ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [7%                          ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [13%                         ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [==20%                       ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [====27%                     ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [======34%                   ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [========40%                 ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [==========47%               ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [===========51%              ] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [========================100%] baseline_cp1_seq32768_--load_balance.nsys-rep[1/2] [========================100%] baseline_cp1_seq32768_--load_balance.nsys-rep
+[2/2] [0%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [1%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [2%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [3%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [4%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [5%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [6%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [7%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [8%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [9%                          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [10%                         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [11%                         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [12%                         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [13%                         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [14%                         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=15%                        ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=16%                        ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=17%                        ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==18%                       ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==19%                       ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==20%                       ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==21%                       ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===22%                      ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===23%                      ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===24%                      ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [====25%                     ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [====26%                     ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [====27%                     ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [====28%                     ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=====29%                    ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=====30%                    ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=====31%                    ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=====32%                    ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [======33%                   ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [======34%                   ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [======35%                   ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=======36%                  ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=======37%                  ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=======38%                  ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=======39%                  ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [========40%                 ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [========41%                 ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [========42%                 ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=========43%                ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=========44%                ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=========45%                ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=========46%                ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==========47%               ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==========48%               ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==========49%               ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===========50%              ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===========51%              ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===========52%              ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===========53%              ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [============54%             ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [============55%             ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [============56%             ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [============57%             ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=============58%            ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=============59%            ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=============60%            ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==============61%           ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==============62%           ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==============63%           ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==============64%           ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===============65%          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===============66%          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===============67%          ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [================68%         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [================69%         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [================70%         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [================71%         ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=================72%        ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=================73%        ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=================74%        ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==================75%       ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==================76%       ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==================77%       ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [==================78%       ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===================79%      ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===================80%      ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===================81%      ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [===================82%      ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [====================83%     ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [====================84%     ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [====================85%     ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=====================86%    ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=====================87%    ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=====================88%    ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=====================89%    ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [======================90%   ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [======================91%   ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [======================92%   ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=======================93%  ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=======================94%  ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=======================95%  ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [=======================96%  ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [========================97% ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [========================98% ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [========================99% ] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [========================100%] baseline_cp1_seq32768_--load_balance.sqlite[2/2] [========================100%] baseline_cp1_seq32768_--load_balance.sqlite
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_comprehensive/baseline_cp1_seq32768_--load_balance.nsys-rep
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_comprehensive/baseline_cp1_seq32768_--load_balance.sqlite

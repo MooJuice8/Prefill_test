@@ -1,0 +1,29 @@
+W0325 05:44:10.985000 1424052 torch/distributed/run.py:766] 
+W0325 05:44:10.985000 1424052 torch/distributed/run.py:766] *****************************************
+W0325 05:44:10.985000 1424052 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0325 05:44:10.985000 1424052 torch/distributed/run.py:766] *****************************************
+================================================================================
+RECOMPUTATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 4
+Load Balance: ON
+Rotate Method: allgather
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.02it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.32it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 80.33it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.92it/s]
+[GQA-DEBUG][config] num_heads=28 num_kv_heads=4 gqa_active=True
+[CP-TP-DETECT] Inferred CP=2, TP=2 from world_size=4
+[CP-TP-DETECT] Inferred CP=2, TP=2 from world_size=4
+✓ Standalone recomputation ready
+✓ Recomputation transform ready
+[GQA-CP-QKV] global_rank=1 cp_rank=1/4 iter=0 q=(1, 28, 16384, 128) k=(1, 4, 16384, 128) v=(1, 4, 16384, 128) q_heads=28 kv_heads=4 repeat_factor=7.0
+[GQA-CP-SEND] global_rank=1 cp_rank=1/4 iter=0 send_numel=16777216 key_numel=8388608 value_numel=8388608
+[RING-SEND-ALLGATHER] layer=0 rank=1 send_shape=(16777216,) send_numel=16777216 expected_kv_numel=None q=None k=None v=None q_heads=None kv_heads=None, use_recomp=True
+[QUANT-DEBUG] op=all_gather_tensor applied=False dtype=torch.bfloat16 shape=(58720256,)

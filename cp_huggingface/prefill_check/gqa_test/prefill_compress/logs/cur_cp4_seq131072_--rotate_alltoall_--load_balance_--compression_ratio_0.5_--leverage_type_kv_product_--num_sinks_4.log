@@ -1,0 +1,195 @@
+W0402 10:51:21.406000 1831454 torch/distributed/run.py:766] 
+W0402 10:51:21.406000 1831454 torch/distributed/run.py:766] *****************************************
+W0402 10:51:21.406000 1831454 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0402 10:51:21.406000 1831454 torch/distributed/run.py:766] *****************************************
+================================================================================
+CURPRESS CP PREFILL LATENCY TEST
+================================================================================
+Model             : Qwen/Qwen2.5-7B-Instruct
+Seq length        : 131072
+Batch size        : 1
+CP size           : 4
+Scorer            : cur
+Compression ratio : 0.500  (keep 50%)
+  leverage_type   : kv_product
+  num_sinks       : 4
+  local_approx    : True (window=16)
+  random_leverage : False
+Load balance      : ON
+Rotate method     : alltoall
+Warmup            : 3
+Prefill only      : ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 85.11it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.45it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.94it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.22it/s]
+[KV-PRESS] CURPress enabled: compression_ratio=0.5000, leverage_type=kv_product, num_sinks=4, use_local_approx=True(w=16), preserve_lb_chunks=True
+✓ CURPress CP ring eviction ready
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank0]:     press.main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank0]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 0 has a total capacity of 23.58 GiB of which 6.52 GiB is free. Process 533599 has 17.05 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 456.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank2]:     press.main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank2]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank2]:                                      ^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank2]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank2]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank2]:     return F.linear(input, self.weight, self.bias)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 2 has a total capacity of 23.58 GiB of which 6.41 GiB is free. Process 533601 has 17.16 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 568.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank1]:     press.main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank1]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank1]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 1 has a total capacity of 23.58 GiB of which 6.41 GiB is free. Process 533600 has 17.16 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 568.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank3]:     press.main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank3]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank3]:                                      ^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank3]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank3]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank3]:     return F.linear(input, self.weight, self.bias)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 3 has a total capacity of 23.58 GiB of which 6.41 GiB is free. Process 533602 has 17.16 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 568.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W402 10:51:49.743638384 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0402 10:51:50.897000 1831454 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1831547 closing signal SIGTERM
+W0402 10:51:50.898000 1831454 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1831548 closing signal SIGTERM
+W0402 10:51:50.899000 1831454 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1831549 closing signal SIGTERM
+E0402 10:51:51.273000 1831454 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 1831546) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-04-02_10:51:50
+  host      : 4b5a0bfcbbb2
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1831546)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-2121.qdstrm'
+[1/1] [0%                          ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [0%                          ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [0%                          ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [5%                          ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [6%                          ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [7%                          ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [8%                          ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [9%                          ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [10%                         ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [11%                         ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [12%                         ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [13%                         ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [14%                         ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=15%                        ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=16%                        ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=17%                        ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [==18%                       ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [==19%                       ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [==20%                       ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [==21%                       ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [===22%                      ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [===23%                      ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [===24%                      ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [====25%                     ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [====26%                     ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [====27%                     ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [====28%                     ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=====29%                    ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=====30%                    ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=====31%                    ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=====32%                    ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [======33%                   ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [======34%                   ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [======35%                   ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=======36%                  ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=======37%                  ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=======38%                  ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=======39%                  ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [========40%                 ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [========41%                 ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [========42%                 ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=========43%                ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=========44%                ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=========45%                ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [=========46%                ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [==========47%               ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [==========48%               ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [==========49%               ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [===========50%              ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [===========51%              ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [===========52%              ] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [========================100%] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep[1/1] [========================100%] cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_compress/nsys_profiles/cur_cp4_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_kv_product_--num_sinks_4.nsys-rep

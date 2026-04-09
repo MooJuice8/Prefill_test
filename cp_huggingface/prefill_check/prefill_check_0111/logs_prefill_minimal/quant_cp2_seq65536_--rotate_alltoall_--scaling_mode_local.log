@@ -1,0 +1,177 @@
+W0112 01:37:02.288000 366375 torch/distributed/run.py:766] 
+W0112 01:37:02.288000 366375 torch/distributed/run.py:766] *****************************************
+W0112 01:37:02.288000 366375 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0112 01:37:02.288000 366375 torch/distributed/run.py:766] *****************************************
+================================================================================
+QUANTIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 65536
+Batch Size: 1
+CP Size: 2
+Scaling Mode: LOCAL
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.23it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.06it/s]
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(234881024,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(234881024,)
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Patched alltoall rotater for quant ring (scaling_mode=local)
+✓ Quantization transform ready (scaling_mode=local, rotate=alltoall)
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=180.000000, scale=1.417323
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=1.417323
+[QUANT-VERIFY] layer=0, scale=1.417323, x_range=[-174.000, 180.000], q_range=[-123, 127], sample: x=1.734, q=1, expected_q≈1
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.int8 shape=(234881024,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.int8 shape=(234881024,)
+[QUANT-INFO] all-to-all: extracted output_split_sizes=[0, 1]
+[QUANT-HIT] Applying INT8 to KV cache communication (all_to_all_single): shape=(1,), dtype=torch.float32
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.417323, scale=0.011160
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.011160
+[QUANT-VERIFY] layer=0, scale=0.011160, x_range=[1.417, 1.417], q_range=[127, 127], sample: x=1.417, q=127, expected_q≈127
+[QUANT-SCALE] layer=0, scale=0.011160, shape=(1,), numel=1
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=0.011160
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=0.011098, q_range=[127, 127], deq_range=[1.409, 1.409], sample: q=127, deq=1.409, expected_deq≈1.409
+[DEQUANT-OP] Using split-based dequantization for all-to-all (split_sizes=[0, 1])
+[DEQUANT-VERIFY] layer=1, scale=1.409449, q_range=[-121, 127], deq_range=[-170.000, 179.000], sample: q=1, deq=1.406, expected_deq≈1.409
+[LOCAL_SCALE] kv_cache: Using rank-local max=85.500000, scale=0.673228
+[QUANT-VERIFY] layer=1, scale=0.673228, x_range=[-85.000, 85.500], q_range=[-126, 127], sample: x=-2.391, q=-4, expected_q≈-4
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.673228, scale=0.005301
+[QUANT-VERIFY] layer=1, scale=0.005301, x_range=[0.673, 0.673], q_range=[127, 127], sample: x=0.673, q=127, expected_q≈127
+[QUANT-SCALE] layer=1, scale=0.005301, shape=(1,), numel=1
+[DEQUANT-VERIFY] layer=2, scale=0.005518, q_range=[127, 127], deq_range=[0.701, 0.701], sample: q=127, deq=0.701, expected_deq≈0.701
+[LOCAL_SCALE] kv_cache: Using rank-local max=34.750000, scale=0.273622
+[QUANT-VERIFY] layer=2, scale=0.273622, x_range=[-34.750, 30.000], q_range=[-127, 110], sample: x=-0.590, q=-2, expected_q≈-2
+[LOCAL_SCALE] kv_cache: Using rank-local max=0.273622, scale=0.002155
+[QUANT-VERIFY] layer=2, scale=0.002155, x_range=[0.274, 0.274], q_range=[127, 127], sample: x=0.274, q=127, expected_q≈127
+[QUANT-SCALE] layer=2, scale=0.002155, shape=(1,), numel=1
+[QUANT-SCALE] layer=3, scale=0.004588, shape=(1,), numel=1
+[QUANT-SCALE] layer=4, scale=0.000903, shape=(1,), numel=1
+[QUANT-SCALE] ⚠️  First 5 layers using different scales: [0.01116002257913351, 0.005301010329276323, 0.002154504181817174, 0.00458800932392478, 0.0009028767817653716]
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.114665, 1.417323], avg=0.374557, ratio=12.36x
+[LOCAL_SCALE] ⚠️  High scale variation detected (12.4x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.114665) may have higher quantization error
+[LOCAL_SCALE] ⚠️  6 scales < 0.2 detected (smallest: 0.114665). These tensors have very small values and may lose precision.
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.000903, 0.011160], avg=0.002949, ratio=12.36x
+[LOCAL_SCALE] ⚠️  High scale variation detected (12.4x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.000903) may have higher quantization error
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.000903). These tensors have very small values and may lose precision.
+[QUANT-SCALE] layer=9, scale=0.001039, shape=(1,), numel=1
+[QUANT-SCALE] layer=19, scale=0.003007, shape=(1,), numel=1
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 269, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 232, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 82, in run_prefill
+[rank0]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 0 has a total capacity of 23.58 GiB of which 5.76 GiB is free. Process 3804982 has 17.82 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 1.21 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 269, in <module>
+[rank1]:     main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 232, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_quant.py", line 82, in run_prefill
+[rank1]:     _ = model(input_ids_w, position_ids=position_ids_w, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank1]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.28 GiB. GPU 1 has a total capacity of 23.58 GiB of which 5.76 GiB is free. Process 3804983 has 17.82 GiB memory in use. Of the allocated memory 16.21 GiB is allocated by PyTorch, and 1.21 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W112 01:37:28.537825225 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0112 01:37:30.025000 366375 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 366467 closing signal SIGTERM
+E0112 01:37:30.139000 366375 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 366468) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_quant.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-01-12_01:37:30
+  host      : bf31514e1131
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 366468)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-3579.qdstrm'
+[1/2] [0%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [0%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [0%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [5%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [8%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [11%                         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [14%                         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [=17%                        ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [==19%                       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [===22%                      ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [====25%                     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [====28%                     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [=====31%                    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [======34%                   ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [=======36%                  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [=======39%                  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [========41%                 ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [=========44%                ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [==========47%               ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [===========52%              ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [===========53%              ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [========================100%] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/2] [========================100%] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep
+[2/2] [0%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [1%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [2%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [3%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [4%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [5%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [6%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [7%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [8%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [9%                          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [10%                         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [11%                         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [12%                         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [13%                         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [14%                         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=15%                        ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=16%                        ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=17%                        ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==18%                       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==19%                       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==20%                       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==21%                       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===22%                      ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===23%                      ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===24%                      ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [====25%                     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [====26%                     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [====27%                     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [====28%                     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=====29%                    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=====30%                    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=====31%                    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=====32%                    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [======33%                   ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [======34%                   ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [======35%                   ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=======36%                  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=======37%                  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=======38%                  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=======39%                  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [========40%                 ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [========41%                 ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [========42%                 ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=========43%                ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=========44%                ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=========45%                ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=========46%                ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==========47%               ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==========48%               ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==========49%               ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===========50%              ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===========51%              ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===========52%              ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===========53%              ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [============54%             ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [============55%             ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [============56%             ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [============57%             ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=============58%            ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=============59%            ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=============60%            ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==============61%           ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==============62%           ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==============63%           ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==============64%           ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===============65%          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===============66%          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===============67%          ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [================68%         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [================69%         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [================70%         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [================71%         ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=================72%        ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=================73%        ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=================74%        ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==================75%       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==================76%       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==================77%       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [==================78%       ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===================79%      ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===================80%      ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===================81%      ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [===================82%      ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [====================83%     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [====================84%     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [====================85%     ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=====================86%    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=====================87%    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=====================88%    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=====================89%    ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [======================90%   ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [======================91%   ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [======================92%   ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=======================93%  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=======================94%  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=======================95%  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [=======================96%  ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [========================97% ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [========================98% ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [========================99% ] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [========================100%] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite[2/2] [========================100%] quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.nsys-rep
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/quant_cp2_seq65536_--rotate_alltoall_--scaling_mode_local.sqlite

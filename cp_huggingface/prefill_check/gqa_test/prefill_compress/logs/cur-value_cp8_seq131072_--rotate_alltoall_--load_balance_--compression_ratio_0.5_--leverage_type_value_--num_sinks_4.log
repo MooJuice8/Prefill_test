@@ -1,0 +1,464 @@
+W0402 12:14:05.862000 1862154 torch/distributed/run.py:766] 
+W0402 12:14:05.862000 1862154 torch/distributed/run.py:766] *****************************************
+W0402 12:14:05.862000 1862154 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0402 12:14:05.862000 1862154 torch/distributed/run.py:766] *****************************************
+================================================================================
+CURPRESS CP PREFILL LATENCY TEST
+================================================================================
+Model             : Qwen/Qwen2.5-7B-Instruct
+Seq length        : 131072
+Batch size        : 1
+CP size           : 8
+Scorer            : cur
+Compression ratio : 0.500  (keep 50%)
+  leverage_type   : value
+  num_sinks       : 4
+  local_approx    : True (window=16)
+  random_leverage : False
+Load balance      : ON
+Rotate method     : alltoall
+Warmup            : 3
+Prefill only      : ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.04it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.23it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.85it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.50it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.85it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 77.99it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.98it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.31it/s]
+[KV-PRESS] CURPress enabled: compression_ratio=0.5000, leverage_type=value, num_sinks=4, use_local_approx=True(w=16), preserve_lb_chunks=True
+✓ CURPress CP ring eviction ready
+Warmup 1/3 completed
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank7]:     press.main()
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank7]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank7]:                                      ^^^^^^^^^^^^
+[rank7]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank7]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank7]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank7]:     output = func(self, *args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank7]:     outputs: BaseModelOutputWithPast = self.model(
+[rank7]:                                        ^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank7]:     output = func(self, *args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank7]:     layer_outputs = decoder_layer(
+[rank7]:                     ^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank7]:     return super().__call__(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank7]:     hidden_states = self.mlp(hidden_states)
+[rank7]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank7]:     return self._call_impl(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank7]:     return forward_call(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank7]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank7]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank7]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 7 has a total capacity of 23.58 GiB of which 18.38 MiB is free. Process 576874 has 23.56 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank3]:     press.main()
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank3]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank3]:                                      ^^^^^^^^^^^^
+[rank3]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank3]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank3]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank3]:     outputs: BaseModelOutputWithPast = self.model(
+[rank3]:                                        ^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank3]:     output = func(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank3]:     layer_outputs = decoder_layer(
+[rank3]:                     ^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank3]:     return super().__call__(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank3]:     hidden_states = self.mlp(hidden_states)
+[rank3]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank3]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank3]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 3 has a total capacity of 23.58 GiB of which 18.38 MiB is free. Process 576870 has 23.56 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank4]:     press.main()
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank4]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank4]:                                      ^^^^^^^^^^^^
+[rank4]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank4]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank4]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank4]:     return self._call_impl(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank4]:     return forward_call(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank4]:     output = func(self, *args, **kwargs)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank4]:     outputs: BaseModelOutputWithPast = self.model(
+[rank4]:                                        ^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank4]:     return self._call_impl(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank4]:     return forward_call(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank4]:     output = func(self, *args, **kwargs)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank4]:     layer_outputs = decoder_layer(
+[rank4]:                     ^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank4]:     return super().__call__(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank4]:     return self._call_impl(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank4]:     return forward_call(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank4]:     hidden_states = self.mlp(hidden_states)
+[rank4]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank4]:     return self._call_impl(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank4]:     return forward_call(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank4]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank4]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank4]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 4 has a total capacity of 23.58 GiB of which 18.38 MiB is free. Process 576871 has 23.56 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank2]:     press.main()
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank2]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank2]:                                      ^^^^^^^^^^^^
+[rank2]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank2]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank2]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank2]:     outputs: BaseModelOutputWithPast = self.model(
+[rank2]:                                        ^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank2]:     output = func(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank2]:     layer_outputs = decoder_layer(
+[rank2]:                     ^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank2]:     return super().__call__(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank2]:     hidden_states = self.mlp(hidden_states)
+[rank2]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank2]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank2]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 2 has a total capacity of 23.58 GiB of which 18.38 MiB is free. Process 576869 has 23.56 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank5]:     press.main()
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank5]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank5]:                                      ^^^^^^^^^^^^
+[rank5]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank5]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank5]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank5]:     output = func(self, *args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank5]:     outputs: BaseModelOutputWithPast = self.model(
+[rank5]:                                        ^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank5]:     output = func(self, *args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank5]:     layer_outputs = decoder_layer(
+[rank5]:                     ^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank5]:     return super().__call__(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank5]:     hidden_states = self.mlp(hidden_states)
+[rank5]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank5]:     return self._call_impl(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank5]:     return forward_call(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank5]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank5]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank5]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 5 has a total capacity of 23.58 GiB of which 18.38 MiB is free. Process 576872 has 23.56 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank1]:     press.main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank1]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank1]:     outputs: BaseModelOutputWithPast = self.model(
+[rank1]:                                        ^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank1]:     return super().__call__(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank1]:     hidden_states = self.mlp(hidden_states)
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank1]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank1]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 1 has a total capacity of 23.58 GiB of which 18.38 MiB is free. Process 576868 has 23.56 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py", line 25, in <module>
+[rank6]:     press.main()
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 251, in main
+[rank6]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank6]:                                      ^^^^^^^^^^^^
+[rank6]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_press.py", line 80, in run_prefill
+[rank6]:     _ = model(iw, position_ids=pw, use_cache=True)
+[rank6]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank6]:     output = func(self, *args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 544, in forward
+[rank6]:     outputs: BaseModelOutputWithPast = self.model(
+[rank6]:                                        ^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank6]:     output = func(self, *args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 432, in forward
+[rank6]:     layer_outputs = decoder_layer(
+[rank6]:                     ^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 83, in __call__
+[rank6]:     return super().__call__(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 252, in forward
+[rank6]:     hidden_states = self.mlp(hidden_states)
+[rank6]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank6]:     return self._call_impl(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank6]:     return forward_call(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 48, in forward
+[rank6]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank6]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank6]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 6 has a total capacity of 23.58 GiB of which 18.38 MiB is free. Process 576873 has 23.56 GiB memory in use. Of the allocated memory 21.92 GiB is allocated by PyTorch, and 1.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+W0402 12:14:36.366000 1862154 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1862246 closing signal SIGTERM
+W0402 12:14:36.368000 1862154 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1862247 closing signal SIGTERM
+W0402 12:14:36.369000 1862154 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1862248 closing signal SIGTERM
+W0402 12:14:36.370000 1862154 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1862249 closing signal SIGTERM
+W0402 12:14:36.371000 1862154 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1862250 closing signal SIGTERM
+W0402 12:14:36.372000 1862154 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1862251 closing signal SIGTERM
+W0402 12:14:36.373000 1862154 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1862252 closing signal SIGTERM
+E0402 12:14:37.093000 1862154 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 7 (pid: 1862253) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_cur_press_gqa.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-04-02_12:14:36
+  host      : 4b5a0bfcbbb2
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 1862253)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-0a5e.qdstrm'
+[1/1] [0%                          ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [0%                          ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [0%                          ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [5%                          ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [6%                          ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [7%                          ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [8%                          ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [9%                          ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [10%                         ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [11%                         ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [12%                         ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [13%                         ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [14%                         ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=15%                        ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=16%                        ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=17%                        ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==18%                       ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==19%                       ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==20%                       ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==21%                       ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===22%                      ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===23%                      ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===24%                      ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [====25%                     ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [====26%                     ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [====27%                     ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [====28%                     ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=====29%                    ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=====30%                    ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=====31%                    ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=====32%                    ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [======33%                   ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [======34%                   ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [======35%                   ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=======36%                  ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=======37%                  ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=======38%                  ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=======39%                  ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [========40%                 ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [========41%                 ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [========42%                 ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=========43%                ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=========44%                ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=========45%                ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [=========46%                ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==========47%               ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==========48%               ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [==========49%               ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===========50%              ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===========51%              ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===========52%              ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [===========53%              ] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [========================100%] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep[1/1] [========================100%] cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/prefill_compress/nsys_profiles/cur-value_cp8_seq131072_--rotate_alltoall_--load_balance_--compression_ratio_0.5_--leverage_type_value_--num_sinks_4.nsys-rep

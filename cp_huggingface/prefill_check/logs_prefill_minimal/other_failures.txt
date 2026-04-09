@@ -1,0 +1,5 @@
+evict_cp4_seq131072_--rotate_alltoall_--keep_ratio_0.7 (exit 141)
+evict_cp4_seq131072_--rotate_alltoall_--keep_ratio_0.9 (exit 141)
+evict_cp8_seq16384_--rotate_allgather_--keep_ratio_0.9 (exit 141)
+evict_cp8_seq65536_--rotate_alltoall_--keep_ratio_0.7 (exit 141)
+evict_cp8_seq131072_--rotate_alltoall_--keep_ratio_0.9 (exit 141)

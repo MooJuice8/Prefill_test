@@ -1,0 +1,5 @@
+cp_size,max_successful_seq_len,max_successful_seq_len_label,oom_threshold,oom_threshold_label
+1,8192,8K,16384,16K
+2,16384,16K,32768,32K
+4,32768,32K,65536,64K
+8,65536,64K,131072,128K

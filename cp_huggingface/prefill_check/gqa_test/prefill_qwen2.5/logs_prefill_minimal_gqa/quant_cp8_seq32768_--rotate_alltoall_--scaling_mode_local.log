@@ -1,0 +1,80 @@
+W0326 04:47:43.696000 1717781 torch/distributed/run.py:766] 
+W0326 04:47:43.696000 1717781 torch/distributed/run.py:766] *****************************************
+W0326 04:47:43.696000 1717781 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0326 04:47:43.696000 1717781 torch/distributed/run.py:766] *****************************************
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.48it/s]
+================================================================================
+QUANTIZATION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 32768
+Batch Size: 1
+CP Size: 8
+Scaling Mode: LOCAL
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+Prefill Only: ON
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.14it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.97it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 81.56it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 80.08it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.88it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 87.97it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 89.53it/s]
+[QUANT] make_kv_int8_transform with scaling_mode=local
+[QUANT] make_kv_int8_transform with scaling_mode=local
+✓ Patched alltoall rotater for quant ring (scaling_mode=local)
+✓ Quantization transform ready (scaling_mode=local, rotate=alltoall)
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=177.000000, scale=1.393701
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=1.393701
+[QUANT-VERIFY] layer=0, scale=1.393701, x_range=[-169.000, 177.000], q_range=[-121, 127], sample: x=1.734, q=1, expected_q≈1
+[QUANT-INFO] all-to-all: extracted output_split_sizes=[0, 1, 0, 0, 0, 0, 0, 0]
+[QUANT-HIT] Applying INT8 to KV cache communication (all_to_all_single): shape=(1,), dtype=torch.float32
+[DEBUG-QUANT] Quantizing to INT8 (scaling_mode=local)
+[DEBUG-QUANT] ⚠️  Using rank-local max (no all_reduce) to avoid deadlocks
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.393701, scale=0.010974
+   (No global synchronization - safer but may reduce accuracy)
+[SCALE] Resolved kv_cache scale=0.010974
+[QUANT-VERIFY] layer=0, scale=0.010974, x_range=[1.394, 1.394], q_range=[127, 127], sample: x=1.394, q=127, expected_q≈127
+[QUANT-DTYPE] Before send: q.dtype=torch.int8, scale=0.010974
+[QUANT-DTYPE] After recv (raw async): dtype=torch.int8
+[DEQUANT-VERIFY] layer=0, scale=0.010912, q_range=[127, 127], deq_range=[1.386, 1.386], sample: q=127, deq=1.386, expected_deq≈1.386
+[DEQUANT-OP] Using split-based dequantization for all-to-all (split_sizes=[0, 1, 0, 0, 0, 0, 0, 0])
+[DEQUANT-VERIFY] layer=1, scale=1.385827, q_range=[-121, 127], deq_range=[-167.000, 176.000], sample: q=1, deq=1.383, expected_deq≈1.386
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.385827, scale=0.010912
+[QUANT-VERIFY] layer=1, scale=0.010912, x_range=[1.386, 1.386], q_range=[127, 127], sample: x=1.386, q=127, expected_q≈127
+[DEQUANT-VERIFY] layer=2, scale=0.010912, q_range=[127, 127], deq_range=[1.386, 1.386], sample: q=127, deq=1.386, expected_deq≈1.386
+[LOCAL_SCALE] kv_cache: Using rank-local max=1.385827, scale=0.010912
+[QUANT-VERIFY] layer=2, scale=0.010912, x_range=[1.386, 1.386], q_range=[127, 127], sample: x=1.386, q=127, expected_q≈127
+[LOCAL_SCALE] kv_cache: Using rank-local max=88.000000, scale=0.692913
+[QUANT-VERIFY] layer=1, scale=0.692913, x_range=[-49.000, 88.000], q_range=[-71, 127], sample: x=-2.391, q=-3, expected_q≈-3
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.005456, 0.010974], avg=0.009278, ratio=2.01x
+[LOCAL_SCALE] ⚠️  10 scales < 0.2 detected (smallest: 0.005456). These tensors have very small values and may lose precision.
+[LOCAL_SCALE] kv_cache: Using rank-local max=32.250000, scale=0.253937
+[QUANT-VERIFY] layer=2, scale=0.253937, x_range=[-32.250, 29.875], q_range=[-127, 118], sample: x=-0.590, q=-2, expected_q≈-2
+[LOCAL_SCALE] kv_cache: Computed 10 per-tensor scales, range=[0.107283, 1.393701], avg=0.368406, ratio=12.99x
+[LOCAL_SCALE] ⚠️  High scale variation detected (13.0x). This is normal for local mode but may indicate:
+   - Different tensor types/layers have different magnitude distributions
+   - Very small scales (0.107283) may have higher quantization error
+[LOCAL_SCALE] ⚠️  6 scales < 0.2 detected (smallest: 0.107283). These tensors have very small values and may lose precision.
+Warmup 1/3 completed
+Warmup 2/3 completed
+Warmup 3/3 completed
+Starting timed prefill: seq_len=32768, batch=1
+Prefill completed in 1881.03 ms
+Prefill-only mode: skipped CP->TP KV rotation and decode
+All metrics (comm load, overlap) will be extracted from NSys profiling
+✓ Unpatched alltoall rotater
+Results saved to results_prefill_minimal_gqa/quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.json
+Note: Run extract_all_metrics.py on SQLite DB for complete metrics
+Collecting data...
+Generating '/tmp/nsys-report-0529.qdstrm'
+[1/1] [0%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [0%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [5%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [6%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [7%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [8%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [9%                          ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [10%                         ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [11%                         ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [12%                         ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [13%                         ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [14%                         ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=15%                        ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=16%                        ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=17%                        ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==18%                       ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==19%                       ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==20%                       ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==21%                       ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===22%                      ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===23%                      ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===24%                      ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====25%                     ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====26%                     ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====27%                     ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [====28%                     ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====29%                    ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====30%                    ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====31%                    ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=====32%                    ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======33%                   ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======34%                   ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [======35%                   ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======36%                  ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======37%                  ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======38%                  ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=======39%                  ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========40%                 ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========41%                 ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========42%                 ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========43%                ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========44%                ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========45%                ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=========46%                ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========47%               ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========48%               ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==========49%               ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========50%              ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========51%              ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========52%              ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [===========53%              ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============54%             ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============55%             ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============56%             ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [============57%             ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=============58%            ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=============59%            ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [=============60%            ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [==============63%           ] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep[1/1] [========================100%] quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/gqa_test/nsys_profiles_prefill_minimal_gqa/quant_cp8_seq32768_--rotate_alltoall_--scaling_mode_local.nsys-rep

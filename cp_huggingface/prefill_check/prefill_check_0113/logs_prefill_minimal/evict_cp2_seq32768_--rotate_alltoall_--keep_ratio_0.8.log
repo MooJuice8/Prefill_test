@@ -1,0 +1,140 @@
+W0112 01:27:37.231000 362060 torch/distributed/run.py:766] 
+W0112 01:27:37.231000 362060 torch/distributed/run.py:766] *****************************************
+W0112 01:27:37.231000 362060 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0112 01:27:37.231000 362060 torch/distributed/run.py:766] *****************************************
+================================================================================
+EVICTION PREFILL LATENCY TEST
+================================================================================
+Model: Qwen/Qwen2.5-7B-Instruct
+Sequence Length: 32768
+Batch Size: 1
+CP Size: 2
+Keep Ratio: 0.8
+Anchor Tokens: 128
+Load Balance: ON
+Rotate Method: alltoall
+Warmup: 3
+================================================================================
+Loading model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 92.08it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.03it/s]
+[EVICTION] Configuration updated for input-level truncation: anchors=128 (fixed), min_keep=64, window computed dynamically from keep_ratio
+✓ Eviction config ready (input-level truncation)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.bfloat16 shape=(93958144,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.bfloat16 shape=(93958144,)
+[QUANT-DEBUG] op=permute_tensor applied=False dtype=torch.bfloat16 shape=(93958144,)
+[QUANT-DEBUG] op=all_to_all_single applied=False dtype=torch.bfloat16 shape=(93958144,)
+Warmup 1/3 completed
+Warmup 2/3 completed
+Warmup 3/3 completed
+Input truncated: 32768 -> 26214 tokens (A=128, W=26086)
+Starting timed prefill: seq_len=26216, batch=1
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_eviction.py", line 297, in <module>
+[rank0]:     main()
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_eviction.py", line 267, in main
+[rank0]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank0]:                                      ^^^^^^^^^^^^
+[rank0]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_eviction.py", line 154, in run_prefill
+[rank0]:     outputs = model(input_ids_trunc, position_ids=position_ids_trunc, use_cache=True)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank0]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank0]:     return F.linear(input, self.weight, self.bias)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 0 has a total capacity of 23.58 GiB of which 3.11 GiB is free. Process 3792118 has 20.46 GiB memory in use. Of the allocated memory 19.44 GiB is allocated by PyTorch, and 635.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_eviction.py", line 297, in <module>
+[rank1]:     main()
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_eviction.py", line 267, in main
+[rank1]:     prefill_ms, ttft_ms, decode_ms = run_prefill(
+[rank1]:                                      ^^^^^^^^^^^^
+[rank1]:   File "/data/mhkim/cp_huggingface/prefill_check/prefill_eviction.py", line 154, in run_prefill
+[rank1]:     outputs = model(input_ids_trunc, position_ids=position_ids_trunc, use_cache=True)
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 560, in forward
+[rank1]:     logits = self.lm_head(hidden_states[:, slice_indices, :])
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+[rank1]:     return F.linear(input, self.weight, self.bias)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.71 GiB. GPU 1 has a total capacity of 23.58 GiB of which 3.14 GiB is free. Process 3792119 has 20.44 GiB memory in use. Of the allocated memory 19.45 GiB is allocated by PyTorch, and 610.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W112 01:28:05.858757113 ProcessGroupNCCL.cpp:1477] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+E0112 01:28:06.467000 362060 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 362152) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 33, in <module>
+    sys.exit(load_entry_point('torch==2.7.0a0+79aa17489c.nv25.4', 'console_scripts', 'torchrun')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 883, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 139, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 270, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+prefill_eviction.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-01-12_01:28:06
+  host      : bf31514e1131
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 362153)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-01-12_01:28:06
+  host      : bf31514e1131
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 362152)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+Collecting data...
+Generating '/tmp/nsys-report-608c.qdstrm'
+[1/2] [0%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [0%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [0%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [5%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [6%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [8%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [9%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [11%                         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [12%                         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [13%                         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=15%                        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=16%                        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=17%                        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [==19%                       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [==20%                       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [==21%                       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [===23%                      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [===24%                      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [====26%                     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [====28%                     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=====30%                    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=====32%                    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [======33%                   ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [======35%                   ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=======36%                  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=======37%                  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=======39%                  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [========40%                 ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [========41%                 ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=========43%                ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=========44%                ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [=========46%                ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [==========47%               ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [==========48%               ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [===========50%              ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [===========53%              ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [============54%             ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [========================100%] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep[1/2] [========================100%] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep
+[2/2] [0%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [1%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [2%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [3%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [4%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [5%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [6%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [7%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [8%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [9%                          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [10%                         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [11%                         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [12%                         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [13%                         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [14%                         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=15%                        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=16%                        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=17%                        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==18%                       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==19%                       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==20%                       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==21%                       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===22%                      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===23%                      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===24%                      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [====25%                     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [====26%                     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [====27%                     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [====28%                     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=====29%                    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=====30%                    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=====31%                    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=====32%                    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [======33%                   ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [======34%                   ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [======35%                   ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=======36%                  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=======37%                  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=======38%                  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=======39%                  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [========40%                 ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [========41%                 ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [========42%                 ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=========43%                ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=========44%                ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=========45%                ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=========46%                ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==========47%               ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==========48%               ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==========49%               ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===========50%              ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===========51%              ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===========52%              ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===========53%              ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [============54%             ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [============55%             ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [============56%             ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [============57%             ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=============58%            ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=============59%            ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=============60%            ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==============61%           ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==============62%           ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==============63%           ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==============64%           ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===============65%          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===============66%          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===============67%          ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [================68%         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [================69%         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [================70%         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [================71%         ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=================72%        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=================73%        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=================74%        ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==================75%       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==================76%       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==================77%       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [==================78%       ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===================79%      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===================80%      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===================81%      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [===================82%      ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [====================83%     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [====================84%     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [====================85%     ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=====================86%    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=====================87%    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=====================88%    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=====================89%    ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [======================90%   ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [======================91%   ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [======================92%   ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=======================93%  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=======================94%  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=======================95%  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [=======================96%  ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [========================97% ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [========================98% ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [========================99% ] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [========================100%] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite[2/2] [========================100%] evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite
+Generated:
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.nsys-rep
+	/data/mhkim/cp_huggingface/prefill_check/nsys_profiles_prefill_minimal/evict_cp2_seq32768_--rotate_alltoall_--keep_ratio_0.8.sqlite

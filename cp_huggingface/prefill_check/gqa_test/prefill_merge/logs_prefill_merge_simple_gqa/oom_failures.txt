@@ -1,0 +1,12 @@
+merge_simple_cp2_seq32768_--rotate_allgather
+merge_simple_cp2_seq32768_--rotate_alltoall
+merge_simple_cp2_seq65536_--rotate_allgather
+merge_simple_cp2_seq65536_--rotate_alltoall
+merge_simple_cp2_seq131072_--rotate_allgather
+merge_simple_cp2_seq131072_--rotate_alltoall
+merge_simple_cp4_seq65536_--rotate_allgather
+merge_simple_cp4_seq65536_--rotate_alltoall
+merge_simple_cp4_seq131072_--rotate_allgather
+merge_simple_cp4_seq131072_--rotate_alltoall
+merge_simple_cp8_seq131072_--rotate_allgather
+merge_simple_cp8_seq131072_--rotate_alltoall

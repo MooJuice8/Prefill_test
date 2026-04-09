@@ -1,0 +1,3 @@
+hybrid-quant-evict_cp4_seq4096_--rotate_allgather_--hybrid_method_quant-evict_--keep_ratio_0.8_--scaling_mode_local (exit 141)
+hybrid-evict-recomp_cp8_seq8192_--rotate_allgather_--hybrid_method_evict-recomp_--keep_ratio_0.8 (exit 141)
+quant_cp8_seq8192_--rotate_alltoall_--scaling_mode_local (exit 141)
